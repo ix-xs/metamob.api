@@ -40,6 +40,22 @@ if (features.trade_proposals_create) {
 
 Bei einem Konto, wo es `false` ist, antwortet der Aufruf `FORBIDDEN`. Weitere Felder können hinzukommen: Ignorieren Sie die, die Sie nicht kennen.
 
+## Ungelesene Nachrichten
+
+`metamob.unread()` sagt, wie viele ungelesene Nachrichten warten, Tauschvorschläge eingeschlossen, ohne die Unterhaltungen durchzugehen. Ein einziger, leichter Aufruf, um zu wissen, ob es etwas Neues gibt:
+
+```ts
+const { unread_count, has_priority_unread } = await metamob.unread();
+
+if (has_priority_unread) console.log("A message from the Metamob team is waiting");
+if (unread_count > 0) {
+  const conversations = await metamob.conversations.list().all();
+  // öffnen Sie die mit unread_count > 0
+}
+```
+
+`unread_count` ist die Summe der `unread_count` von [`conversations.list()`](/resources/conversations/), archivierte Unterhaltungen eingeschlossen. `has_priority_unread` ist `true`, wenn eine dieser Nachrichten vom Metamob-Team als wichtig markiert wurde.
+
 ## Von einem Schlüssel zu allem anderen
 
 Die öffentlichen Endpunkte brauchen einen Benutzernamen, den `me()` liefert:
@@ -78,5 +94,6 @@ Jeder Export hat seine Seite in der [Referenz](/reference/):
 | [`Account`](/reference/account/) | Das Konto, zu dem ein API-Schlüssel gehört. |
 | [`AccountFeatures`](/reference/account-features/) | Was Metamob einem Konto auf Anfrage freigeschaltet hat: `true`, wenn der Endpunkt antwortet, `false`, wenn er `FORBIDDEN` antworten würde. |
 | [`Avatar`](/reference/avatar/) | Das Monster, das ein Benutzer als Avatar gewählt hat. |
+| [`UnreadCount`](/reference/unread-count/) | Wie viele ungelesene Nachrichten auf dem Konto warten. |
 | [`UserSummary`](/reference/user-summary/) | Ein Benutzer, wie eine Suche oder ein Tauschtreffer ihn zurückgibt. |
 <!-- exports:end -->

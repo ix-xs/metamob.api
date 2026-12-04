@@ -51,7 +51,7 @@ A chave de API é criada em metamob.fr, em **Configurações > Chave de API**.
 
 ## O que o pacote cobre
 
-- **Os 43 endpoints da API**, tipados: conta, missões, parceiros de troca, propostas de troca, mensagens privadas, monstros, zonas, jogadores, eventos do Kralamor e dados de referência.
+- **Os 44 endpoints da API**, tipados: conta, missões, parceiros de troca, propostas de troca, mensagens privadas, monstros, zonas, jogadores, eventos do Kralamor e dados de referência.
 - **Nomes**: um monstro, uma zona, um servidor ou um tipo de monstro é indicado pelo identificador ou pelo nome, em francês, inglês, espanhol, português ou alemão. Um nome desconhecido lança um erro que sugere os nomes mais próximos.
 - **Listas**: um método paginado é aguardado para obter uma página, ou percorrido com `for await`.
 - **O limite de requisições**: o cliente conta as 60 requisições por minuto por chave, e faz as chamadas seguintes esperarem.

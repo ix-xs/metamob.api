@@ -26,6 +26,7 @@ const going = await metamob.tradeProposals.list({ status: "open" });
 | `status` | `"pending"`, `"half_applied"`, `"completed"`, `"cancelled"`, or `"open"` for the ones still going: `pending` and `half_applied` |
 | `quest` | The slug of one of your quests |
 | `since` | A `Date`, or an ISO 8601 date with its time zone such as `"2026-01-27T14:00:00Z"`: only the proposals created from that moment on, included |
+| `updatedSince` | Same format as `since`: only the proposals created or changed from that moment on, included (applied, application undone, cancelled, expired), by their `updated_at` |
 
 A date without a time zone, or one the API could not read, is refused before any request.
 
@@ -184,6 +185,23 @@ setInterval(async () => {
 ```
 
 `read_at` stays `null` until the recipient opens the proposal on the site.
+
+To also follow what changes on the proposals already there (an application, a cancellation, an expiry), pass `updatedSince`: each proposal carries `updated_at`, the date of its last change. Call the list again with the most recent `updated_at` you received:
+
+```ts
+let lastUpdate = new Date();
+
+setInterval(async () => {
+  const changed = await metamob.tradeProposals.list({ updatedSince: lastUpdate }).all();
+  for (const proposal of changed) {
+    console.log(`${proposal.id}: ${proposal.status}`);
+    const at = new Date(proposal.updated_at);
+    if (at > lastUpdate) lastUpdate = at;
+  }
+}, 5 * 60_000);
+```
+
+The date given is included: the last proposal already seen comes back on the next round. Keep the `id`s you already handled if that duplicate gets in your way.
 
 ## Limits and errors
 

@@ -1,6 +1,6 @@
 ---
 title: Installation
-description: "Der JavaScript- und TypeScript-Client der Metamob-API: ihre 43 Endpunkte, typisiert, ganz ohne Abhängigkeiten."
+description: "Der JavaScript- und TypeScript-Client der Metamob-API: ihre 44 Endpunkte, typisiert, ganz ohne Abhängigkeiten."
 ---
 
 ```bash

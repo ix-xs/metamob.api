@@ -1,6 +1,6 @@
 ---
 title: Instalación
-description: "El cliente JavaScript y TypeScript de la API de Metamob: sus 43 puntos de acceso, tipados, sin ninguna dependencia."
+description: "El cliente JavaScript y TypeScript de la API de Metamob: sus 44 puntos de acceso, tipados, sin ninguna dependencia."
 ---
 
 ```bash

@@ -79,7 +79,7 @@ Quando você é o destinatário, você recebe `monsters_given` e dá `monsters_r
 
 ## Mensagens não lidas
 
-`unread_count` conta o que você recebeu sem ler, propostas incluídas. Dentro de uma conversa, um item não lido tem `read_at` igual a `null`.
+`unread_count` conta o que você recebeu sem ler, propostas incluídas. Para o total da conta sem percorrer as conversas, [`metamob.unread()`](/resources/account/) dá isso em uma chamada. Dentro de uma conversa, um item não lido tem `read_at` igual a `null`.
 
 ```ts
 const conversations = await metamob.conversations.list().all();

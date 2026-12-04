@@ -1942,5 +1942,29 @@
  "MarkAsReadResult.marked_count": {
   "en": "How many messages were marked as read. 0 when there was nothing unread.",
   "de": "Wie viele Nachrichten als gelesen markiert wurden. 0, wenn nichts ungelesen war."
+ },
+ "Metamob.unread": {
+  "en": "How many messages wait unread on the account, trade proposals included,\nwithout going through the conversations.",
+  "de": "Wie viele ungelesene Nachrichten auf dem Konto warten, Tauschvorschläge\neingeschlossen, ohne die Unterhaltungen durchzugehen."
+ },
+ "TradeProposalListParams.updatedSince": {
+  "en": "Only the proposals created or changed from this moment on (applied, unapplied,\ncancelled, expired), by their `updated_at`: a `Date`, or an ISO 8601 date\nwith its time zone. To follow your proposals, pass the most recent\n`updated_at` you received.",
+  "de": "Nur die Vorschläge, die ab diesem Zeitpunkt erstellt oder geändert wurden (angewendet,\nAnwendung rückgängig gemacht, abgebrochen, abgelaufen), nach ihrem `updated_at`: ein `Date`\noder ein ISO-8601-Datum mit Zeitzone. Um Ihre Vorschläge zu verfolgen, übergeben Sie\ndas neueste `updated_at`, das Sie erhalten haben."
+ },
+ "UnreadCount": {
+  "en": "How many messages wait unread on the account.",
+  "de": "Wie viele ungelesene Nachrichten auf dem Konto warten."
+ },
+ "UnreadCount.unread_count": {
+  "en": "Unread messages received, trade proposals included, archived\nconversations included: the sum of the `unread_count` of\n`conversations.list()`.",
+  "de": "Empfangene ungelesene Nachrichten, Tauschvorschläge eingeschlossen, archivierte\nUnterhaltungen eingeschlossen: die Summe der `unread_count` von\n`conversations.list()`."
+ },
+ "UnreadCount.has_priority_unread": {
+  "en": "`true` when one of them was flagged as important by the Metamob team.",
+  "de": "`true`, wenn eine davon vom Metamob-Team als wichtig markiert wurde."
+ },
+ "TradeProposal.updated_at": {
+  "en": "When it last changed, as an ISO 8601 date in UTC: created, applied,\nunapplied, cancelled or expired. `updatedSince` of `tradeProposals.list()`\nfilters on it.",
+  "de": "Wann er sich zuletzt geändert hat, als ISO-8601-Datum in UTC: erstellt, angewendet,\nAnwendung rückgängig gemacht, abgebrochen oder abgelaufen. `updatedSince` von\n`tradeProposals.list()` filtert danach."
  }
 }

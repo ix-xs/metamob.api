@@ -40,6 +40,22 @@ if (features.trade_proposals_create) {
 
 On an account where it is `false`, the call answers `FORBIDDEN`. More fields may come: ignore the ones you do not know.
 
+## Unread messages
+
+`metamob.unread()` tells how many messages wait unread, trade proposals included, without going through the conversations. One light call to know whether anything is new:
+
+```ts
+const { unread_count, has_priority_unread } = await metamob.unread();
+
+if (has_priority_unread) console.log("A message from the Metamob team is waiting");
+if (unread_count > 0) {
+  const conversations = await metamob.conversations.list().all();
+  // open the ones where unread_count > 0
+}
+```
+
+`unread_count` is the sum of the `unread_count` of [`conversations.list()`](/resources/conversations/), archived conversations included. `has_priority_unread` is `true` when one of these messages is flagged as important by the Metamob team.
+
 ## From a key to everything else
 
 The public endpoints need a username, which `me()` gives:
@@ -78,5 +94,6 @@ Each export has its page in the [reference](/reference/):
 | [`Account`](/reference/account/) | The account an API key belongs to. |
 | [`AccountFeatures`](/reference/account-features/) | What Metamob opened to an account on request: `true` when the endpoint answers, `false` when it would answer `FORBIDDEN`. |
 | [`Avatar`](/reference/avatar/) | The monster a user picked as their avatar. |
+| [`UnreadCount`](/reference/unread-count/) | How many messages wait unread on the account. |
 | [`UserSummary`](/reference/user-summary/) | A user as a search or a trade match returns them. |
 <!-- exports:end -->

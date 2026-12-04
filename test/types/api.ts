@@ -118,6 +118,11 @@ export async function results() {
   const account = await metamob.me();
   expect<Equal<typeof account.features.messages_send, boolean>>();
   expect<Equal<(typeof account.features)["a_feature_to_come"], boolean>>();
+  const unread = await metamob.unread();
+  expect<Equal<typeof unread.unread_count, number>>();
+  expect<Equal<typeof unread.has_priority_unread, boolean>>();
+  const changed = await metamob.tradeProposals.list({ updatedSince: new Date() }).page();
+  expect<Equal<(typeof changed.items)[number]["updated_at"], string>>();
   const event = await metamob.kralove.get(1);
   expect<Equal<typeof event.updated_at, string>>();
   // @ts-expect-error the deprecated fields are gone

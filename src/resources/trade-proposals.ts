@@ -43,6 +43,13 @@ export interface TradeProposalListParams {
   quest?: string | undefined;
   /** Only the proposals created from this moment on: a `Date`, or an ISO 8601 date with its time zone. */
   since?: Date | string | undefined;
+  /**
+   * Only the proposals created or changed from this moment on (applied, unapplied,
+   * cancelled, expired), by their `updated_at`: a `Date`, or an ISO 8601 date
+   * with its time zone. To follow your proposals, pass the most recent
+   * `updated_at` you received.
+   */
+  updatedSince?: Date | string | undefined;
   /** Items per page. Default 30, at most 50. */
   limit?: number | undefined;
   /** Start from older proposals: the `nextBeforeId` of a page you already have. */
@@ -51,13 +58,13 @@ export interface TradeProposalListParams {
 
 const ISO_DATE_TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,9})?)?(?:Z|[+-]\d{2}:\d{2})$/;
 
-function since(value: Date | string): string {
+function date(value: Date | string, name: string): string {
   if (value instanceof Date) {
-    if (Number.isNaN(value.getTime())) throw new MetamobArgumentError("`since` is an invalid Date.");
+    if (Number.isNaN(value.getTime())) throw new MetamobArgumentError(`\`${name}\` is an invalid Date.`);
     return value.toISOString();
   }
   if (typeof value !== "string" || !ISO_DATE_TIME.test(value) || Number.isNaN(Date.parse(value))) {
-    throw new MetamobArgumentError('`since` must be a Date or an ISO 8601 date with its time zone, such as "2026-01-27T14:00:00Z".');
+    throw new MetamobArgumentError(`\`${name}\` must be a Date or an ISO 8601 date with its time zone, such as "2026-01-27T14:00:00Z".`);
   }
   return value;
 }
@@ -99,6 +106,9 @@ export class TradeProposals {
    *
    * // What arrived since the last check.
    * const fresh = await metamob.tradeProposals.list({ direction: "received", since: lastCheck }).all();
+   *
+   * // What changed since the last check: new, applied, cancelled or expired.
+   * const changed = await metamob.tradeProposals.list({ updatedSince: lastUpdate }).all();
    */
   list(params: TradeProposalListParams = {}, options?: RequestOptions): ListRequest<TradeProposal> {
     return new ListRequest(
@@ -109,7 +119,8 @@ export class TradeProposals {
           direction: params.direction,
           status: params.status,
           quest: params.quest === undefined ? undefined : text(params.quest, "quest"),
-          since: params.since === undefined ? undefined : since(params.since),
+          since: params.since === undefined ? undefined : date(params.since, "since"),
+          updated_since: params.updatedSince === undefined ? undefined : date(params.updatedSince, "updatedSince"),
           limit: params.limit,
           before_id: params.beforeId,
         },

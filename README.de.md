@@ -51,7 +51,7 @@ Der API-Schlüssel wird auf metamob.fr erstellt, unter **Einstellungen > API-Sch
 
 ## Was das Paket abdeckt
 
-- **Die 43 Endpunkte der API**, typisiert: Konto, Quests, Tauschpartner, Tauschvorschläge, private Nachrichten, Monster, Zonen, Spieler, Krakamor-Events und Referenzdaten.
+- **Die 44 Endpunkte der API**, typisiert: Konto, Quests, Tauschpartner, Tauschvorschläge, private Nachrichten, Monster, Zonen, Spieler, Krakamor-Events und Referenzdaten.
 - **Namen**: Ein Monster, eine Zone, ein Server oder eine Monsterart wird über die ID oder über den Namen angegeben, auf Französisch, Englisch, Spanisch, Portugiesisch oder Deutsch. Ein unbekannter Name wirft einen Fehler, der die ähnlichsten Namen vorschlägt.
 - **Listen**: Eine paginierte Methode wird mit await für eine Seite abgewartet oder mit `for await` durchlaufen.
 - **Das Anfragelimit**: Der Client zählt die 60 Anfragen pro Minute und Schlüssel und lässt die nächsten Aufrufe warten.

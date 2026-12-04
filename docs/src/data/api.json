@@ -373,6 +373,93 @@
      ]
     },
     {
+     "name": "unread",
+     "overloads": [
+      {
+       "params": [
+        {
+         "name": "options",
+         "type": [
+          [
+           "RequestOptions",
+           {
+            "ref": "RequestOptions"
+           }
+          ]
+         ],
+         "optional": true
+        }
+       ],
+       "returns": {
+        "type": [
+         [
+          "Promise",
+          {
+           "href": "https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+           "external": "builtin"
+          }
+         ],
+         [
+          "<"
+         ],
+         [
+          "UnreadCount",
+          {
+           "ref": "UnreadCount"
+          }
+         ],
+         [
+          ">"
+         ]
+        ]
+       },
+       "doc": {
+        "text": "How many messages wait unread on the account, trade proposals included,\nwithout going through the conversations.",
+        "examples": [
+         "const { unread_count, has_priority_unread } = await metamob.unread();\nif (unread_count > 0) {\n  const conversations = await metamob.conversations.list().all();\n}"
+        ]
+       },
+       "code": [
+        [
+         "unread(options?: "
+        ],
+        [
+         "RequestOptions",
+         {
+          "ref": "RequestOptions"
+         }
+        ],
+        [
+         "): "
+        ],
+        [
+         "Promise",
+         {
+          "href": "https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+          "external": "builtin"
+         }
+        ],
+        [
+         "<"
+        ],
+        [
+         "UnreadCount",
+         {
+          "ref": "UnreadCount"
+         }
+        ],
+        [
+         ">"
+        ]
+       ]
+      }
+     ],
+     "text": "How many messages wait unread on the account, trade proposals included,\nwithout going through the conversations.",
+     "examples": [
+      "const { unread_count, has_priority_unread } = await metamob.unread();\nif (unread_count > 0) {\n  const conversations = await metamob.conversations.list().all();\n}"
+     ]
+    },
+    {
      "name": "withKey",
      "overloads": [
       {
@@ -5578,7 +5665,7 @@
    "kind": "variable",
    "code": [
     [
-     "const METHODS: { readonly \"me.get\": { readonly id: \"me.get\"; readonly verb: \"GET\"; readonly path: \"/me\"; readonly scope: \"account\"; }; readonly \"gameVersions.list\": { readonly id: \"gameVersions.list\"; readonly verb: \"GET\"; readonly path: \"/game-versions\"; readonly scope: \"public\"; }; readonly \"gameVersions.get\": { readonly id: \"gameVersions.get\"; readonly verb: \"GET\"; readonly path: \"/game-versions/{id}\"; readonly scope: \"public\"; }; readonly \"servers.list\": { readonly id: \"servers.list\"; readonly verb: \"GET\"; readonly path: \"/servers\"; readonly scope: \"public\"; }; readonly \"servers.get\": { readonly id: \"servers.get\"; readonly verb: \"GET\"; readonly path: \"/servers/{id}\"; readonly scope: \"public\"; }; readonly \"monsterTypes.list\": { readonly id: \"monsterTypes.list\"; readonly verb: \"GET\"; readonly path: \"/monster-types\"; readonly scope: \"public\"; }; readonly \"monsterTypes.get\": { readonly id: \"monsterTypes.get\"; readonly verb: \"GET\"; readonly path: \"/monster-types/{id}\"; readonly scope: \"public\"; }; readonly \"questTypes.list\": { readonly id: \"questTypes.list\"; readonly verb: \"GET\"; readonly path: \"/quest-types\"; readonly scope: \"public\"; }; readonly \"questTypes.get\": { readonly id: \"questTypes.get\"; readonly verb: \"GET\"; readonly path: \"/quest-types/{id}\"; readonly scope: \"public\"; }; readonly \"questTemplates.list\": { readonly id: \"questTemplates.list\"; readonly verb: \"GET\"; readonly path: \"/quest-templates\"; readonly scope: \"public\"; }; readonly \"questTemplates.monsters\": { readonly id: \"questTemplates.monsters\"; readonly verb: \"GET\"; readonly path: \"/quest-templates/{id}\"; readonly scope: \"public\"; readonly paged: { readonly max: 200; }; }; readonly \"monsters.list\": { readonly id: \"monsters.list\"; readonly verb: \"GET\"; readonly path: \"/monsters\"; readonly scope: \"public\"; readonly paged: { readonly max: 200; }; }; readonly \"monsters.get\": { readonly id: \"monsters.get\"; readonly verb: \"GET\"; readonly path: \"/monsters/{id}\"; readonly scope: \"public\"; }; readonly \"zones.list\": { readonly id: \"zones.list\"; readonly verb: \"GET\"; readonly path: \"/zones\"; readonly scope: \"public\"; }; readonly \"zones.get\": { readonly id: \"zones.get\"; readonly verb: \"GET\"; readonly path: \"/zones/{id}\"; readonly scope: \"public\"; }; readonly \"zones.subzones\": { readonly id: \"zones.subzones\"; readonly verb: \"GET\"; readonly path: \"/zones/{id}/subzones\"; readonly scope: \"public\"; }; readonly \"zones.subzone\": { readonly id: \"zones.subzone\"; readonly verb: \"GET\"; readonly path: \"/zones/{id}/subzones/{subzoneId}\"; readonly scope: \"public\"; }; readonly \"zones.monsters\": { readonly id: \"zones.monsters\"; readonly verb: \"GET\"; readonly path: \"/zones/{id}/subzones/{subzoneId}/monsters\"; readonly scope: \"public\"; }; readonly \"kralove.list\": { readonly id: \"kralove.list\"; readonly verb: \"GET\"; readonly path: \"/kralove\"; readonly scope: \"account\"; }; readonly \"kralove.get\": { readonly id: \"kralove.get\"; readonly verb: \"GET\"; readonly path: \"/kralove/{id}\"; readonly scope: \"account\"; }; readonly \"users.search\": { readonly id: \"users.search\"; readonly verb: \"GET\"; readonly path: \"/users/search\"; readonly scope: \"account\"; readonly paged: { readonly max: 50; }; }; readonly \"users.get\": { readonly id: \"users.get\"; readonly verb: \"GET\"; readonly path: \"/users/{username}\"; readonly scope: \"account\"; }; readonly \"users.quests\": { readonly id: \"users.quests\"; readonly verb: \"GET\"; readonly path: \"/users/{username}/quests\"; readonly scope: \"account\"; }; readonly \"users.quest\": { readonly id: \"users.quest\"; readonly verb: \"GET\"; readonly path: \"/users/{username}/quests/{slug}\"; readonly scope: \"account\"; readonly paged: { readonly max: 200; }; }; readonly \"conversations.list\": { readonly id: \"conversations.list\"; readonly verb: \"GET\"; readonly path: \"/conversations\"; readonly scope: \"account\"; readonly paged: { readonly max: 50; }; }; readonly \"conversations.messages\": { readonly id: \"conversations.messages\"; readonly verb: \"GET\"; readonly path: \"/conversations/{username}\"; readonly scope: \"account\"; readonly paged: { readonly max: 50; readonly cursor: true; }; }; readonly \"conversations.markAsRead\": { readonly id: \"conversations.markAsRead\"; readonly verb: \"POST\"; readonly path: \"/conversations/{username}/read\"; readonly scope: \"account\"; }; readonly \"conversations.send\": { readonly id: \"conversations.send\"; readonly verb: \"POST\"; readonly path: \"/conversations/{username}/messages\"; readonly scope: \"account\"; readonly once: true; }; readonly \"tradeProposals.list\": { readonly id: \"tradeProposals.list\"; readonly verb: \"GET\"; readonly path: \"/trade-proposals\"; readonly scope: \"account\"; readonly paged: { readonly max: 50; readonly cursor: true; }; }; readonly \"tradeProposals.get\": { readonly id: \"tradeProposals.get\"; readonly verb: \"GET\"; readonly path: \"/trade-proposals/{id}\"; readonly scope: \"account\"; }; readonly \"tradeProposals.create\": { readonly id: \"tradeProposals.create\"; readonly verb: \"POST\"; readonly path: \"/trade-proposals\"; readonly scope: \"account\"; readonly once: true; }; readonly \"tradeProposals.apply\": { readonly id: \"tradeProposals.apply\"; readonly verb: \"POST\"; readonly path: \"/trade-proposals/{id}/apply\"; readonly scope: \"account\"; readonly once: true; }; readonly \"tradeProposals.cancel\": { readonly id: \"tradeProposals.cancel\"; readonly verb: \"POST\"; readonly path: \"/trade-proposals/{id}/cancel\"; readonly scope: \"account\"; readonly once: true; }; readonly \"tradeProposals.unapply\": { readonly id: \"tradeProposals.unapply\"; readonly verb: \"POST\"; readonly path: \"/trade-proposals/{id}/unapply\"; readonly scope: \"account\"; readonly once: true; }; readonly \"quests.list\": { readonly id: \"quests.list\"; readonly verb: \"GET\"; readonly path: \"/quests\"; readonly scope: \"account\"; }; readonly \"quests.get\": { readonly id: \"quests.get\"; readonly verb: \"GET\"; readonly path: \"/quests/{slug}\"; readonly scope: \"account\"; }; readonly \"quests.update\": { readonly id: \"quests.update\"; readonly verb: \"PATCH\"; readonly path: \"/quests/{slug}\"; readonly scope: \"account\"; }; readonly \"quests.monsters\": { readonly id: \"quests.monsters\"; readonly verb: \"GET\"; readonly path: \"/quests/{slug}/monsters\"; readonly scope: \"account\"; readonly paged: { readonly max: 200; }; }; readonly \"quests.setMonster\": { readonly id: \"quests.setMonster\"; readonly verb: \"PATCH\"; readonly path: \"/quests/{slug}/monsters/{monsterId}\"; readonly scope: \"account\"; }; readonly \"quests.setMonsters\": { readonly id: \"quests.setMonsters\"; readonly verb: \"PATCH\"; readonly path: \"/quests/{slug}/monsters\"; readonly scope: \"account\"; }; readonly \"quests.setTrade\": { readonly id: \"quests.setTrade\"; readonly verb: \"PATCH\"; readonly path: \"/quests/{slug}/monsters/{monsterId}/trade\"; readonly scope: \"account\"; }; readonly \"quests.matches\": { readonly id: \"quests.matches\"; readonly verb: \"GET\"; readonly path: \"/quests/{slug}/matches\"; readonly scope: \"account\"; readonly paged: { readonly max: 50; }; }; readonly \"quests.zones\": { readonly id: \"quests.zones\"; readonly verb: \"GET\"; readonly path: \"/quests/{slug}/zones\"; readonly scope: \"account\"; }; }"
+     "const METHODS: { readonly \"me.get\": { readonly id: \"me.get\"; readonly verb: \"GET\"; readonly path: \"/me\"; readonly scope: \"account\"; }; readonly \"me.unread\": { readonly id: \"me.unread\"; readonly verb: \"GET\"; readonly path: \"/me/unread\"; readonly scope: \"account\"; }; readonly \"gameVersions.list\": { readonly id: \"gameVersions.list\"; readonly verb: \"GET\"; readonly path: \"/game-versions\"; readonly scope: \"public\"; }; readonly \"gameVersions.get\": { readonly id: \"gameVersions.get\"; readonly verb: \"GET\"; readonly path: \"/game-versions/{id}\"; readonly scope: \"public\"; }; readonly \"servers.list\": { readonly id: \"servers.list\"; readonly verb: \"GET\"; readonly path: \"/servers\"; readonly scope: \"public\"; }; readonly \"servers.get\": { readonly id: \"servers.get\"; readonly verb: \"GET\"; readonly path: \"/servers/{id}\"; readonly scope: \"public\"; }; readonly \"monsterTypes.list\": { readonly id: \"monsterTypes.list\"; readonly verb: \"GET\"; readonly path: \"/monster-types\"; readonly scope: \"public\"; }; readonly \"monsterTypes.get\": { readonly id: \"monsterTypes.get\"; readonly verb: \"GET\"; readonly path: \"/monster-types/{id}\"; readonly scope: \"public\"; }; readonly \"questTypes.list\": { readonly id: \"questTypes.list\"; readonly verb: \"GET\"; readonly path: \"/quest-types\"; readonly scope: \"public\"; }; readonly \"questTypes.get\": { readonly id: \"questTypes.get\"; readonly verb: \"GET\"; readonly path: \"/quest-types/{id}\"; readonly scope: \"public\"; }; readonly \"questTemplates.list\": { readonly id: \"questTemplates.list\"; readonly verb: \"GET\"; readonly path: \"/quest-templates\"; readonly scope: \"public\"; }; readonly \"questTemplates.monsters\": { readonly id: \"questTemplates.monsters\"; readonly verb: \"GET\"; readonly path: \"/quest-templates/{id}\"; readonly scope: \"public\"; readonly paged: { readonly max: 200; }; }; readonly \"monsters.list\": { readonly id: \"monsters.list\"; readonly verb: \"GET\"; readonly path: \"/monsters\"; readonly scope: \"public\"; readonly paged: { readonly max: 200; }; }; readonly \"monsters.get\": { readonly id: \"monsters.get\"; readonly verb: \"GET\"; readonly path: \"/monsters/{id}\"; readonly scope: \"public\"; }; readonly \"zones.list\": { readonly id: \"zones.list\"; readonly verb: \"GET\"; readonly path: \"/zones\"; readonly scope: \"public\"; }; readonly \"zones.get\": { readonly id: \"zones.get\"; readonly verb: \"GET\"; readonly path: \"/zones/{id}\"; readonly scope: \"public\"; }; readonly \"zones.subzones\": { readonly id: \"zones.subzones\"; readonly verb: \"GET\"; readonly path: \"/zones/{id}/subzones\"; readonly scope: \"public\"; }; readonly \"zones.subzone\": { readonly id: \"zones.subzone\"; readonly verb: \"GET\"; readonly path: \"/zones/{id}/subzones/{subzoneId}\"; readonly scope: \"public\"; }; readonly \"zones.monsters\": { readonly id: \"zones.monsters\"; readonly verb: \"GET\"; readonly path: \"/zones/{id}/subzones/{subzoneId}/monsters\"; readonly scope: \"public\"; }; readonly \"kralove.list\": { readonly id: \"kralove.list\"; readonly verb: \"GET\"; readonly path: \"/kralove\"; readonly scope: \"account\"; }; readonly \"kralove.get\": { readonly id: \"kralove.get\"; readonly verb: \"GET\"; readonly path: \"/kralove/{id}\"; readonly scope: \"account\"; }; readonly \"users.search\": { readonly id: \"users.search\"; readonly verb: \"GET\"; readonly path: \"/users/search\"; readonly scope: \"account\"; readonly paged: { readonly max: 50; }; }; readonly \"users.get\": { readonly id: \"users.get\"; readonly verb: \"GET\"; readonly path: \"/users/{username}\"; readonly scope: \"account\"; }; readonly \"users.quests\": { readonly id: \"users.quests\"; readonly verb: \"GET\"; readonly path: \"/users/{username}/quests\"; readonly scope: \"account\"; }; readonly \"users.quest\": { readonly id: \"users.quest\"; readonly verb: \"GET\"; readonly path: \"/users/{username}/quests/{slug}\"; readonly scope: \"account\"; readonly paged: { readonly max: 200; }; }; readonly \"conversations.list\": { readonly id: \"conversations.list\"; readonly verb: \"GET\"; readonly path: \"/conversations\"; readonly scope: \"account\"; readonly paged: { readonly max: 50; }; }; readonly \"conversations.messages\": { readonly id: \"conversations.messages\"; readonly verb: \"GET\"; readonly path: \"/conversations/{username}\"; readonly scope: \"account\"; readonly paged: { readonly max: 50; readonly cursor: true; }; }; readonly \"conversations.markAsRead\": { readonly id: \"conversations.markAsRead\"; readonly verb: \"POST\"; readonly path: \"/conversations/{username}/read\"; readonly scope: \"account\"; }; readonly \"conversations.send\": { readonly id: \"conversations.send\"; readonly verb: \"POST\"; readonly path: \"/conversations/{username}/messages\"; readonly scope: \"account\"; readonly once: true; }; readonly \"tradeProposals.list\": { readonly id: \"tradeProposals.list\"; readonly verb: \"GET\"; readonly path: \"/trade-proposals\"; readonly scope: \"account\"; readonly paged: { readonly max: 50; readonly cursor: true; }; }; readonly \"tradeProposals.get\": { readonly id: \"tradeProposals.get\"; readonly verb: \"GET\"; readonly path: \"/trade-proposals/{id}\"; readonly scope: \"account\"; }; readonly \"tradeProposals.create\": { readonly id: \"tradeProposals.create\"; readonly verb: \"POST\"; readonly path: \"/trade-proposals\"; readonly scope: \"account\"; readonly once: true; }; readonly \"tradeProposals.apply\": { readonly id: \"tradeProposals.apply\"; readonly verb: \"POST\"; readonly path: \"/trade-proposals/{id}/apply\"; readonly scope: \"account\"; readonly once: true; }; readonly \"tradeProposals.cancel\": { readonly id: \"tradeProposals.cancel\"; readonly verb: \"POST\"; readonly path: \"/trade-proposals/{id}/cancel\"; readonly scope: \"account\"; readonly once: true; }; readonly \"tradeProposals.unapply\": { readonly id: \"tradeProposals.unapply\"; readonly verb: \"POST\"; readonly path: \"/trade-proposals/{id}/unapply\"; readonly scope: \"account\"; readonly once: true; }; readonly \"quests.list\": { readonly id: \"quests.list\"; readonly verb: \"GET\"; readonly path: \"/quests\"; readonly scope: \"account\"; }; readonly \"quests.get\": { readonly id: \"quests.get\"; readonly verb: \"GET\"; readonly path: \"/quests/{slug}\"; readonly scope: \"account\"; }; readonly \"quests.update\": { readonly id: \"quests.update\"; readonly verb: \"PATCH\"; readonly path: \"/quests/{slug}\"; readonly scope: \"account\"; }; readonly \"quests.monsters\": { readonly id: \"quests.monsters\"; readonly verb: \"GET\"; readonly path: \"/quests/{slug}/monsters\"; readonly scope: \"account\"; readonly paged: { readonly max: 200; }; }; readonly \"quests.setMonster\": { readonly id: \"quests.setMonster\"; readonly verb: \"PATCH\"; readonly path: \"/quests/{slug}/monsters/{monsterId}\"; readonly scope: \"account\"; }; readonly \"quests.setMonsters\": { readonly id: \"quests.setMonsters\"; readonly verb: \"PATCH\"; readonly path: \"/quests/{slug}/monsters\"; readonly scope: \"account\"; }; readonly \"quests.setTrade\": { readonly id: \"quests.setTrade\"; readonly verb: \"PATCH\"; readonly path: \"/quests/{slug}/monsters/{monsterId}/trade\"; readonly scope: \"account\"; }; readonly \"quests.matches\": { readonly id: \"quests.matches\"; readonly verb: \"GET\"; readonly path: \"/quests/{slug}/matches\"; readonly scope: \"account\"; readonly paged: { readonly max: 50; }; }; readonly \"quests.zones\": { readonly id: \"quests.zones\"; readonly verb: \"GET\"; readonly path: \"/quests/{slug}/zones\"; readonly scope: \"account\"; }; }"
     ]
    ],
    "slug": "methods"
@@ -5586,18 +5673,19 @@
   {
    "name": "MethodId",
    "module": "@ix-xs/metamob.api",
-   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/generated/methods.ts#L53",
+   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/generated/methods.ts#L54",
    "file": "src/generated/methods.ts",
    "guide": "/resources/methods/",
    "text": "Name of an endpoint, for example `monsters.get`.",
    "kind": "type",
    "code": [
     [
-     "type MethodId = \"me.get\" | \"gameVersions.list\" | \"gameVersions.get\" | ..."
+     "type MethodId = \"me.get\" | \"me.unread\" | \"gameVersions.list\" | ..."
     ]
    ],
    "values": [
     "me.get",
+    "me.unread",
     "gameVersions.list",
     "gameVersions.get",
     "servers.list",
@@ -5656,7 +5744,7 @@
    "kind": "variable",
    "code": [
     [
-     "const VERSION: \"5.6.1\""
+     "const VERSION: \"5.7.0\""
     ]
    ],
    "slug": "version"
@@ -10730,6 +10818,23 @@
      "text": "Only the proposals created from this moment on: a `Date`, or an ISO 8601 date with its time zone."
     },
     {
+     "name": "updatedSince",
+     "type": [
+      [
+       "Date",
+       {
+        "href": "https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Date",
+        "external": "builtin"
+       }
+      ],
+      [
+       " | string | undefined"
+      ]
+     ],
+     "optional": true,
+     "text": "Only the proposals created or changed from this moment on (applied, unapplied,\ncancelled, expired), by their `updated_at`: a `Date`, or an ISO 8601 date\nwith its time zone. To follow your proposals, pass the most recent\n`updated_at` you received."
+    },
+    {
      "name": "limit",
      "type": [
       [
@@ -10763,7 +10868,7 @@
   {
    "name": "TradeProposals",
    "module": "@ix-xs/metamob.api",
-   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/resources/trade-proposals.ts#L82",
+   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/resources/trade-proposals.ts#L89",
    "file": "src/resources/trade-proposals.ts",
    "guide": "/resources/trade-proposals/",
    "text": "The trade proposals of the account: the ones you sent and the ones you\nreceived, on every quest. Send one, apply your side, undo it, or cancel it.",
@@ -10825,7 +10930,7 @@
        "doc": {
         "text": "The trade proposals you sent and received, most recent first. Await it\nfor one page, or iterate it to walk back in time.",
         "examples": [
-         "// What is waiting for an answer from you.\nconst waiting = await metamob.tradeProposals.list({ direction: \"received\", status: \"pending\" }).all();\n\n// What arrived since the last check.\nconst fresh = await metamob.tradeProposals.list({ direction: \"received\", since: lastCheck }).all();"
+         "// What is waiting for an answer from you.\nconst waiting = await metamob.tradeProposals.list({ direction: \"received\", status: \"pending\" }).all();\n\n// What arrived since the last check.\nconst fresh = await metamob.tradeProposals.list({ direction: \"received\", since: lastCheck }).all();\n\n// What changed since the last check: new, applied, cancelled or expired.\nconst changed = await metamob.tradeProposals.list({ updatedSince: lastUpdate }).all();"
         ]
        },
        "code": [
@@ -10873,7 +10978,7 @@
      ],
      "text": "The trade proposals you sent and received, most recent first. Await it\nfor one page, or iterate it to walk back in time.",
      "examples": [
-      "// What is waiting for an answer from you.\nconst waiting = await metamob.tradeProposals.list({ direction: \"received\", status: \"pending\" }).all();\n\n// What arrived since the last check.\nconst fresh = await metamob.tradeProposals.list({ direction: \"received\", since: lastCheck }).all();"
+      "// What is waiting for an answer from you.\nconst waiting = await metamob.tradeProposals.list({ direction: \"received\", status: \"pending\" }).all();\n\n// What arrived since the last check.\nconst fresh = await metamob.tradeProposals.list({ direction: \"received\", since: lastCheck }).all();\n\n// What changed since the last check: new, applied, cancelled or expired.\nconst changed = await metamob.tradeProposals.list({ updatedSince: lastUpdate }).all();"
      ]
     },
     {
@@ -22671,9 +22776,47 @@
    ]
   },
   {
-   "name": "QuestBase",
+   "name": "UnreadCount",
    "module": "@ix-xs/metamob.api",
    "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L241",
+   "file": "src/types.ts",
+   "guide": "/resources/account/",
+   "text": "How many messages wait unread on the account.",
+   "kind": "interface",
+   "properties": [
+    {
+     "name": "unread_count",
+     "type": [
+      [
+       "number"
+      ]
+     ],
+     "text": "Unread messages received, trade proposals included, archived\nconversations included: the sum of the `unread_count` of\n`conversations.list()`."
+    },
+    {
+     "name": "has_priority_unread",
+     "type": [
+      [
+       "boolean"
+      ]
+     ],
+     "text": "`true` when one of them was flagged as important by the Metamob team."
+    }
+   ],
+   "code": [
+    [
+     "interface UnreadCount"
+    ]
+   ],
+   "slug": "unread-count",
+   "usedBy": [
+    "Metamob"
+   ]
+  },
+  {
+   "name": "QuestBase",
+   "module": "@ix-xs/metamob.api",
+   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L253",
    "file": "src/types.ts",
    "guide": "/resources/quests/",
    "text": "What every quest carries, whoever looks at it.",
@@ -22755,7 +22898,7 @@
   {
    "name": "PublicQuest",
    "module": "@ix-xs/metamob.api",
-   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L254",
+   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L266",
    "file": "src/types.ts",
    "guide": "/resources/users/",
    "text": "A public quest in a profile.",
@@ -22858,7 +23001,7 @@
   {
    "name": "PublicQuestSummary",
    "module": "@ix-xs/metamob.api",
-   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L257",
+   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L269",
    "file": "src/types.ts",
    "guide": "/resources/users/",
    "text": "A public quest in the list of a user's quests.",
@@ -22978,7 +23121,7 @@
   {
    "name": "UserProfile",
    "module": "@ix-xs/metamob.api",
-   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L265",
+   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L277",
    "file": "src/types.ts",
    "guide": "/resources/users/",
    "text": "The public profile of a user.",
@@ -23084,7 +23227,7 @@
   {
    "name": "QuestMonster",
    "module": "@ix-xs/metamob.api",
-   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L270",
+   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L282",
    "file": "src/types.ts",
    "guide": "/resources/quests/",
    "text": "A monster of a quest, as anyone can see it.",
@@ -23248,7 +23391,7 @@
   {
    "name": "OwnQuest",
    "module": "@ix-xs/metamob.api",
-   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L282",
+   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L294",
    "file": "src/types.ts",
    "guide": "/resources/quests/",
    "text": "One of your quests, as `quests.list()` returns it.",
@@ -23368,7 +23511,7 @@
   {
    "name": "TypeFilter",
    "module": "@ix-xs/metamob.api",
-   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L289",
+   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L301",
    "file": "src/types.ts",
    "guide": "/resources/quests/",
    "text": "Trade filters of one kind of monster.",
@@ -23407,7 +23550,7 @@
   {
    "name": "TypeFilters",
    "module": "@ix-xs/metamob.api",
-   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L300",
+   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L312",
    "file": "src/types.ts",
    "guide": "/resources/quests/",
    "text": "Trade filters by kind of monster, keyed by the id of the kind as a string:\n`\"1\"` monsters, `\"2\"` bosses, `\"3\"` archmonsters.",
@@ -23445,7 +23588,7 @@
   {
    "name": "QuestSettings",
    "module": "@ix-xs/metamob.api",
-   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L303",
+   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L315",
    "file": "src/types.ts",
    "guide": "/resources/quests/",
    "text": "The full settings of one of your quests.",
@@ -23604,7 +23747,7 @@
   {
    "name": "QuestUpdate",
    "module": "@ix-xs/metamob.api",
-   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L314",
+   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L326",
    "file": "src/types.ts",
    "guide": "/resources/quests/",
    "text": "What `quests.update()` can change. Every field is optional.",
@@ -23790,7 +23933,7 @@
   {
    "name": "QuestUpdateResult",
    "module": "@ix-xs/metamob.api",
-   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L349",
+   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L361",
    "file": "src/types.ts",
    "guide": "/resources/quests/",
    "text": "What `quests.update()` answers: the slug and only the fields you changed.\nThe `never_*` flags come back grouped in `type_filters`.",
@@ -23893,7 +24036,7 @@
   {
    "name": "OwnQuestMonster",
    "module": "@ix-xs/metamob.api",
-   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L362",
+   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L374",
    "file": "src/types.ts",
    "guide": "/resources/quests/",
    "text": "A monster of one of your quests, with its manual trade overrides.",
@@ -24078,7 +24221,7 @@
   {
    "name": "MonsterQuantityResult",
    "module": "@ix-xs/metamob.api",
-   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L373",
+   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L385",
    "file": "src/types.ts",
    "guide": "/resources/quests/",
    "text": "What setting a quantity answers, for each monster.",
@@ -24150,7 +24293,7 @@
   {
    "name": "MonstersUpdateResult",
    "module": "@ix-xs/metamob.api",
-   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L386",
+   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L398",
    "file": "src/types.ts",
    "guide": "/resources/quests/",
    "text": "What `quests.setMonsters()` answers.",
@@ -24192,7 +24335,7 @@
   {
    "name": "TradeOverride",
    "module": "@ix-xs/metamob.api",
-   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L392",
+   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L404",
    "file": "src/types.ts",
    "guide": "/resources/trading/",
    "text": "A manual trade override. `null` hands a value back to the automatic calculation.",
@@ -24232,7 +24375,7 @@
   {
    "name": "TradeOverrideResult",
    "module": "@ix-xs/metamob.api",
-   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L400",
+   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L412",
    "file": "src/types.ts",
    "guide": "/resources/trading/",
    "text": "What `quests.setTrade()` answers.",
@@ -24292,7 +24435,7 @@
   {
    "name": "MatchMonster",
    "module": "@ix-xs/metamob.api",
-   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L409",
+   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L421",
    "file": "src/types.ts",
    "guide": "/resources/trading/",
    "text": "A monster one side of a match can give the other.",
@@ -24367,7 +24510,7 @@
   {
    "name": "TradeMatch",
    "module": "@ix-xs/metamob.api",
-   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L423",
+   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L435",
    "file": "src/types.ts",
    "guide": "/resources/trading/",
    "text": "A trade partner for one of your quests.",
@@ -24441,7 +24584,7 @@
   {
    "name": "ZoneProgressMonster",
    "module": "@ix-xs/metamob.api",
-   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L437",
+   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L449",
    "file": "src/types.ts",
    "guide": "/resources/quests/",
    "text": "A monster in the progress of a quest by zone.",
@@ -24560,7 +24703,7 @@
   {
    "name": "SubzoneProgress",
    "module": "@ix-xs/metamob.api",
-   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L457",
+   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L469",
    "file": "src/types.ts",
    "guide": "/resources/quests/",
    "text": "The progress of a quest in one subzone.",
@@ -24638,7 +24781,7 @@
   {
    "name": "ZoneProgress",
    "module": "@ix-xs/metamob.api",
-   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L468",
+   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L480",
    "file": "src/types.ts",
    "guide": "/resources/quests/",
    "text": "The progress of a quest in one zone.",
@@ -24717,7 +24860,7 @@
   {
    "name": "Conversation",
    "module": "@ix-xs/metamob.api",
-   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L480",
+   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L492",
    "file": "src/types.ts",
    "guide": "/resources/conversations/",
    "text": "A conversation: one per correspondent.",
@@ -24783,7 +24926,7 @@
   {
    "name": "ConversationMessage",
    "module": "@ix-xs/metamob.api",
-   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L497",
+   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L509",
    "file": "src/types.ts",
    "guide": "/resources/conversations/",
    "text": "A text message of a conversation.",
@@ -24864,7 +25007,7 @@
   {
    "name": "ProposalMonster",
    "module": "@ix-xs/metamob.api",
-   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L514",
+   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L526",
    "file": "src/types.ts",
    "guide": "/resources/trade-proposals/",
    "text": "A quantity of a monster in a trade proposal. `monsters.get()` or `data.monster()` gives the monster.",
@@ -24903,7 +25046,7 @@
   {
    "name": "ProposalMonsterDetail",
    "module": "@ix-xs/metamob.api",
-   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L520",
+   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L532",
    "file": "src/types.ts",
    "guide": "/resources/trade-proposals/",
    "text": "A monster that leaves or enters your quest with a trade proposal, with what you own of it now.",
@@ -24976,7 +25119,7 @@
   {
    "name": "ProposalViewer",
    "module": "@ix-xs/metamob.api",
-   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L531",
+   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L543",
    "file": "src/types.ts",
    "guide": "/resources/trade-proposals/",
    "text": "Your side of a trade proposal.",
@@ -25062,7 +25205,7 @@
   {
    "name": "ProposalQuest",
    "module": "@ix-xs/metamob.api",
-   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L551",
+   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L563",
    "file": "src/types.ts",
    "guide": "/resources/trade-proposals/",
    "text": "The quest of one side of a trade proposal.",
@@ -25101,7 +25244,7 @@
   {
    "name": "ProposalQuestTemplate",
    "module": "@ix-xs/metamob.api",
-   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L558",
+   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L570",
    "file": "src/types.ts",
    "guide": "/resources/trade-proposals/",
    "text": "The quest template of a trade proposal: which kind of quest, in which version of the game.",
@@ -25142,7 +25285,7 @@
   {
    "name": "TradeProposal",
    "module": "@ix-xs/metamob.api",
-   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L564",
+   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L576",
    "file": "src/types.ts",
    "guide": "/resources/trade-proposals/",
    "text": "A trade proposal between two players.",
@@ -25310,6 +25453,15 @@
      "text": "ISO 8601 date in UTC."
     },
     {
+     "name": "updated_at",
+     "type": [
+      [
+       "string"
+      ]
+     ],
+     "text": "When it last changed, as an ISO 8601 date in UTC: created, applied,\nunapplied, cancelled or expired. `updatedSince` of `tradeProposals.list()`\nfilters on it."
+    },
+    {
      "name": "expires_at",
      "type": [
       [
@@ -25343,7 +25495,7 @@
   {
    "name": "TradeProposalDetail",
    "module": "@ix-xs/metamob.api",
-   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L606",
+   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L624",
    "file": "src/types.ts",
    "guide": "/resources/trade-proposals/",
    "text": "A trade proposal read on its own, with your side of it.",
@@ -25547,6 +25699,16 @@
      "inheritedFrom": "TradeProposal"
     },
     {
+     "name": "updated_at",
+     "type": [
+      [
+       "string"
+      ]
+     ],
+     "text": "When it last changed, as an ISO 8601 date in UTC: created, applied,\nunapplied, cancelled or expired. `updatedSince` of `tradeProposals.list()`\nfilters on it.",
+     "inheritedFrom": "TradeProposal"
+    },
+    {
      "name": "expires_at",
      "type": [
       [
@@ -25586,7 +25748,7 @@
   {
    "name": "ConversationProposal",
    "module": "@ix-xs/metamob.api",
-   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L612",
+   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L630",
    "file": "src/types.ts",
    "guide": "/resources/trade-proposals/",
    "text": "A trade proposal as it appears in a conversation, among the messages.",
@@ -25786,6 +25948,16 @@
      "inheritedFrom": "TradeProposal"
     },
     {
+     "name": "updated_at",
+     "type": [
+      [
+       "string"
+      ]
+     ],
+     "text": "When it last changed, as an ISO 8601 date in UTC: created, applied,\nunapplied, cancelled or expired. `updatedSince` of `tradeProposals.list()`\nfilters on it.",
+     "inheritedFrom": "TradeProposal"
+    },
+    {
      "name": "expires_at",
      "type": [
       [
@@ -25825,7 +25997,7 @@
   {
    "name": "ConversationItem",
    "module": "@ix-xs/metamob.api",
-   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L617",
+   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L635",
    "file": "src/types.ts",
    "guide": "/resources/conversations/",
    "text": "What a conversation is made of. `kind` tells the two apart.",
@@ -25858,7 +26030,7 @@
   {
    "name": "MarkAsReadResult",
    "module": "@ix-xs/metamob.api",
-   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L620",
+   "source": "https://github.com/ix-xs/metamob.api/blob/main/src/types.ts#L638",
    "file": "src/types.ts",
    "guide": "/resources/conversations/",
    "text": "What marking a conversation as read answers.",

@@ -237,6 +237,18 @@ export interface Account extends UserSummary {
   features: AccountFeatures;
 }
 
+/** How many messages wait unread on the account. */
+export interface UnreadCount {
+  /**
+   * Unread messages received, trade proposals included, archived
+   * conversations included: the sum of the `unread_count` of
+   * `conversations.list()`.
+   */
+  unread_count: number;
+  /** `true` when one of them was flagged as important by the Metamob team. */
+  has_priority_unread: boolean;
+}
+
 /** What every quest carries, whoever looks at it. */
 export interface QuestBase {
   /** Identifier of the quest, the one in the URL of its page. */
@@ -592,6 +604,12 @@ export interface TradeProposal {
   cancelled_by: string | null;
   /** ISO 8601 date in UTC. */
   created_at: string;
+  /**
+   * When it last changed, as an ISO 8601 date in UTC: created, applied,
+   * unapplied, cancelled or expired. `updatedSince` of `tradeProposals.list()`
+   * filters on it.
+   */
+  updated_at: string;
   /**
    * When a `pending` proposal will be cancelled on its own, as an ISO 8601
    * date in UTC, or `null` in every other state. A proposal nobody applied is

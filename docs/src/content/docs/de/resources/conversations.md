@@ -79,7 +79,7 @@ Wenn Sie der Empfänger sind, erhalten Sie `monsters_given` und geben `monsters_
 
 ## Ungelesene Nachrichten
 
-`unread_count` zählt, was Sie erhalten haben, ohne es zu lesen, Vorschläge eingeschlossen. Innerhalb einer Unterhaltung hat ein ungelesenes Element `read_at` auf `null` gesetzt.
+`unread_count` zählt, was Sie erhalten haben, ohne es zu lesen, Vorschläge eingeschlossen. Für die Gesamtzahl des Kontos, ohne die Unterhaltungen durchzugehen, liefert [`metamob.unread()`](/resources/account/) sie in einem Aufruf. Innerhalb einer Unterhaltung hat ein ungelesenes Element `read_at` auf `null` gesetzt.
 
 ```ts
 const conversations = await metamob.conversations.list().all();

@@ -26,6 +26,15 @@ export const methods = [
     summary: "The account an API key belongs to: username, bio, avatar, last activity, and what sending is opened to it.",
     guide: "/resources/account/",
   },
+  {
+    id: "me.unread",
+    verb: "GET",
+    path: "/me/unread",
+    scope: "account",
+    call: "metamob.unread()",
+    summary: "How many messages wait unread on the account, trade proposals included, and whether one of them is flagged as important.",
+    guide: "/resources/account/",
+  },
 
   // Reference data
   {
@@ -295,8 +304,8 @@ export const methods = [
     verb: "GET",
     path: "/trade-proposals",
     scope: "account",
-    call: "metamob.tradeProposals.list({ direction, status, quest, since })",
-    summary: "The trade proposals the account sent and received, most recent first, filtered by direction, status, quest or date.",
+    call: "metamob.tradeProposals.list({ direction, status, quest, since, updatedSince })",
+    summary: "The trade proposals the account sent and received, most recent first, filtered by direction, status, quest, creation date or last change.",
     guide: "/resources/trade-proposals/",
     paged: { max: 50, cursor: true },
   },

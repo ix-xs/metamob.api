@@ -1,6 +1,6 @@
 ---
 title: Installation
-description: "The JavaScript and TypeScript client of the Metamob API: its 43 endpoints, typed, with no dependency at all."
+description: "The JavaScript and TypeScript client of the Metamob API: its 44 endpoints, typed, with no dependency at all."
 ---
 
 ```bash

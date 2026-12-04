@@ -7,6 +7,7 @@ const SLUG = "a1b2c3d4";
 
 const CASES: Record<MethodId, { run: (metamob: Metamob) => PromiseLike<unknown>; path: string; query?: string; body?: unknown }> = {
   "me.get": { run: (m) => m.me(), path: "/me" },
+  "me.unread": { run: (m) => m.unread(), path: "/me/unread" },
   "gameVersions.list": { run: (m) => m.gameVersions.list(), path: "/game-versions" },
   "gameVersions.get": { run: (m) => m.gameVersions.get("Dofus Touch"), path: "/game-versions/3" },
   "servers.list": { run: (m) => m.servers.list(), path: "/servers" },
@@ -35,9 +36,9 @@ const CASES: Record<MethodId, { run: (metamob: Metamob) => PromiseLike<unknown>;
   "conversations.markAsRead": { run: (m) => m.conversations.markAsRead("Ix-xs"), path: "/conversations/Ix-xs/read" },
   "conversations.send": { run: (m) => m.conversations.send("Ix-xs", "Salut !"), path: "/conversations/Ix-xs/messages", body: { content: "Salut !" } },
   "tradeProposals.list": {
-    run: (m) => m.tradeProposals.list({ direction: "received", status: "pending", quest: SLUG, since: new Date("2026-01-27T14:00:00Z"), limit: 20, beforeId: 77 }),
+    run: (m) => m.tradeProposals.list({ direction: "received", status: "pending", quest: SLUG, since: new Date("2026-01-27T14:00:00Z"), updatedSince: "2026-01-28T09:00:00Z", limit: 20, beforeId: 77 }),
     path: "/trade-proposals",
-    query: `?direction=received&status=pending&quest=${SLUG}&since=2026-01-27T14%3A00%3A00.000Z&limit=20&before_id=77`,
+    query: `?direction=received&status=pending&quest=${SLUG}&since=2026-01-27T14%3A00%3A00.000Z&updated_since=2026-01-28T09%3A00%3A00Z&limit=20&before_id=77`,
   },
   "tradeProposals.get": { run: (m) => m.tradeProposals.get(57), path: "/trade-proposals/57" },
   "tradeProposals.create": {
@@ -211,7 +212,7 @@ describe("argument checks", () => {
 });
 
 describe("trade proposals and conversations", () => {
-  const proposal = (id: number) => ({ id, sender: "a", recipient: "b", status: "pending", server: null, quest_template: null, sender_quest: null, recipient_quest: null, monsters_given: [], monsters_received: [], applications: [], cancelled_at: null, cancelled_by: null, created_at: "2026-01-27T14:20:00Z", read_at: null });
+  const proposal = (id: number) => ({ id, sender: "a", recipient: "b", status: "pending", server: null, quest_template: null, sender_quest: null, recipient_quest: null, monsters_given: [], monsters_received: [], applications: [], cancelled_at: null, cancelled_by: null, created_at: "2026-01-27T14:20:00Z", updated_at: "2026-01-27T14:20:00Z", expires_at: "2026-02-26T14:20:00Z", read_at: null });
 
   it("walks the proposals with the cursor of the API, the largest page first", async () => {
     const { metamob, calls } = client([
@@ -229,6 +230,7 @@ describe("trade proposals and conversations", () => {
     expect(calls[0]!.url.searchParams.get("since")).toBe("2026-01-27T16:00:00+02:00");
     for (const since of ["2026-01-27", "27/01/2026 14:00", "2026-01-27T14:00:00", new Date("nope")]) {
       await expect(metamob.tradeProposals.list({ since }).page()).rejects.toThrow(/since/);
+      await expect(metamob.tradeProposals.list({ updatedSince: since }).page()).rejects.toThrow(/updatedSince/);
     }
     await expect(metamob.tradeProposals.list({ quest: " " }).page()).rejects.toThrow(/quest/);
     expect(calls).toHaveLength(1);

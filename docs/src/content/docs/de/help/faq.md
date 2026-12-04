@@ -13,7 +13,7 @@ Nein. `@ix-xs/metamob.api` ist ein unabhängiges Open-Source-Projekt unter der M
 
 ## Deckt es die ganze API ab?
 
-Ja, die 43 Endpunkte. [Alle Methoden](/resources/methods/) listet sie auf, mit der Methode, die jeden aufruft.
+Ja, die 44 Endpunkte. [Alle Methoden](/resources/methods/) listet sie auf, mit der Methode, die jeden aufruft.
 
 ## Brauche ich einen API-Schlüssel?
 

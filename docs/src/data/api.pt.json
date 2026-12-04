@@ -1942,5 +1942,29 @@
  "MarkAsReadResult.marked_count": {
   "en": "How many messages were marked as read. 0 when there was nothing unread.",
   "pt": "Quantas mensagens foram marcadas como lidas. 0 quando não havia nada não lido."
+ },
+ "Metamob.unread": {
+  "en": "How many messages wait unread on the account, trade proposals included,\nwithout going through the conversations.",
+  "pt": "Quantas mensagens esperam não lidas na conta, propostas de troca\nincluídas, sem percorrer as conversas."
+ },
+ "TradeProposalListParams.updatedSince": {
+  "en": "Only the proposals created or changed from this moment on (applied, unapplied,\ncancelled, expired), by their `updated_at`: a `Date`, or an ISO 8601 date\nwith its time zone. To follow your proposals, pass the most recent\n`updated_at` you received.",
+  "pt": "Apenas as propostas criadas ou alteradas a partir deste momento (aplicadas,\naplicação desfeita, canceladas, expiradas), pelo seu `updated_at`: uma `Date`,\nou uma data ISO 8601 com seu fuso horário. Para acompanhar suas propostas,\npasse o `updated_at` mais recente que você recebeu."
+ },
+ "UnreadCount": {
+  "en": "How many messages wait unread on the account.",
+  "pt": "Quantas mensagens esperam não lidas na conta."
+ },
+ "UnreadCount.unread_count": {
+  "en": "Unread messages received, trade proposals included, archived\nconversations included: the sum of the `unread_count` of\n`conversations.list()`.",
+  "pt": "Mensagens recebidas não lidas, propostas de troca incluídas, conversas\narquivadas incluídas: a soma dos `unread_count` de\n`conversations.list()`."
+ },
+ "UnreadCount.has_priority_unread": {
+  "en": "`true` when one of them was flagged as important by the Metamob team.",
+  "pt": "`true` quando uma delas foi marcada como importante pela equipe do Metamob."
+ },
+ "TradeProposal.updated_at": {
+  "en": "When it last changed, as an ISO 8601 date in UTC: created, applied,\nunapplied, cancelled or expired. `updatedSince` of `tradeProposals.list()`\nfilters on it.",
+  "pt": "Quando mudou pela última vez, como data ISO 8601 em UTC: criada, aplicada,\naplicação desfeita, cancelada ou expirada. O `updatedSince` de\n`tradeProposals.list()` filtra por ele."
  }
 }

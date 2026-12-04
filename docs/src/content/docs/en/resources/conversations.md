@@ -79,7 +79,7 @@ When you are the recipient, you receive `monsters_given` and give `monsters_rece
 
 ## Unread messages
 
-`unread_count` counts what you received without reading it, proposals included. Inside a conversation, an unread item has `read_at` set to `null`.
+`unread_count` counts what you received without reading it, proposals included. For the total of the account without going through the conversations, [`metamob.unread()`](/resources/account/) gives it in one call. Inside a conversation, an unread item has `read_at` set to `null`.
 
 ```ts
 const conversations = await metamob.conversations.list().all();

@@ -1,5 +1,6 @@
 {
   "The account an API key belongs to: username, bio, avatar, last activity, and what sending is opened to it.": "Das Konto, zu dem ein API-Schlüssel gehört: Benutzername, Bio, Avatar, letzte Aktivität und welche Sendefunktionen für es freigeschaltet sind.",
+  "How many messages wait unread on the account, trade proposals included, and whether one of them is flagged as important.": "Wie viele ungelesene Nachrichten auf dem Konto warten, Tauschvorschläge eingeschlossen, und ob eine davon als wichtig markiert ist.",
   "The versions of the game: Dofus (Unity), Dofus Retro and Dofus Touch.": "Die Spielversionen: Dofus (Unity), Dofus Retro und Dofus Touch.",
   "One version of the game, from its id or its name.": "Eine Spielversion, anhand ihrer ID oder ihres Namens.",
   "Every game server, with its community and its game version.": "Alle Spielserver, mit ihrer Community und ihrer Spielversion.",
@@ -24,7 +25,7 @@
   "The public quests of a user, with how many monsters each one wants and offers.": "Die öffentlichen Quests eines Benutzers, mit der Zahl der Monster, die jede sucht und anbietet.",
   "The monsters of a public quest, with what its owner wants and offers for each.": "Die Monster einer öffentlichen Quest, mit dem, was ihr Besitzer für jedes sucht und anbietet.",
   "Marks as read every message received from a user, and says how many were.": "Markiert alle von einem Benutzer erhaltenen Nachrichten als gelesen und gibt an, wie viele es waren.",
-  "The trade proposals the account sent and received, most recent first, filtered by direction, status, quest or date.": "Die Tauschvorschläge, die das Konto gesendet und erhalten hat, die neuesten zuerst, gefiltert nach Richtung, Status, Quest oder Datum.",
+  "The trade proposals the account sent and received, most recent first, filtered by direction, status, quest, creation date or last change.": "Die Tauschvorschläge, die das Konto gesendet und empfangen hat, die neuesten zuerst, gefiltert nach Richtung, Status, Quest, Erstellungsdatum oder letzter Änderung.",
   "One trade proposal, with your side of it: your role, whether you applied it, and what leaves and enters your quest.": "Ein Tauschvorschlag, mit Ihrem Teil davon: Ihre Rolle, ob Sie ihn angewendet haben, und was Ihre Quest verlässt und in sie kommt.",
   "Applies your side of a trade proposal to your quest, as the sender or the recipient.": "Wendet Ihren Teil eines Tauschvorschlags auf Ihre Quest an, als Absender oder als Empfänger.",
   "Cancels a trade proposal you sent, or declines one you received, as long as you have not applied it.": "Bricht einen Tauschvorschlag ab, den Sie gesendet haben, oder lehnt einen ab, den Sie erhalten haben, solange Sie ihn nicht angewendet haben.",

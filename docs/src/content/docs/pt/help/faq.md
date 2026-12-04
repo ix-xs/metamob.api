@@ -13,7 +13,7 @@ O [Metamob](https://www.metamob.fr) é um site gratuito onde os jogadores de Dof
 
 ## Ela cobre toda a API?
 
-Sim, os 43 endpoints. [Todos os métodos](/resources/methods/) os lista, com o método que chama cada um.
+Sim, os 44 endpoints. [Todos os métodos](/resources/methods/) os lista, com o método que chama cada um.
 
 ## Preciso de uma chave de API?
 

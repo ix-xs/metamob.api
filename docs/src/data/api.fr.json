@@ -1942,5 +1942,29 @@
  "ZoneProgress.official_id": {
   "en": "Identifier in the game client, unique within its version of the game. `null` when unknown.",
   "fr": "Identifiant dans le client du jeu, unique au sein de sa version du jeu. `null` quand il est inconnu."
+ },
+ "Metamob.unread": {
+  "en": "How many messages wait unread on the account, trade proposals included,\nwithout going through the conversations.",
+  "fr": "Combien de messages attendent, non lus, sur le compte, propositions d'échange\ncomprises, sans parcourir les conversations."
+ },
+ "TradeProposalListParams.updatedSince": {
+  "en": "Only the proposals created or changed from this moment on (applied, unapplied,\ncancelled, expired), by their `updated_at`: a `Date`, or an ISO 8601 date\nwith its time zone. To follow your proposals, pass the most recent\n`updated_at` you received.",
+  "fr": "Seulement les propositions créées ou modifiées à partir de ce moment (appliquées,\napplication annulée, annulées, expirées), d'après leur `updated_at` : une `Date`,\nou une date ISO 8601 avec son fuseau horaire. Pour suivre vos propositions,\npassez le `updated_at` le plus récent que vous avez reçu."
+ },
+ "UnreadCount": {
+  "en": "How many messages wait unread on the account.",
+  "fr": "Combien de messages attendent, non lus, sur le compte."
+ },
+ "UnreadCount.unread_count": {
+  "en": "Unread messages received, trade proposals included, archived\nconversations included: the sum of the `unread_count` of\n`conversations.list()`.",
+  "fr": "Messages reçus non lus, propositions d'échange comprises, conversations\narchivées comprises : la somme des `unread_count` de\n`conversations.list()`."
+ },
+ "UnreadCount.has_priority_unread": {
+  "en": "`true` when one of them was flagged as important by the Metamob team.",
+  "fr": "`true` quand l'un d'eux a été signalé comme important par l'équipe Metamob."
+ },
+ "TradeProposal.updated_at": {
+  "en": "When it last changed, as an ISO 8601 date in UTC: created, applied,\nunapplied, cancelled or expired. `updatedSince` of `tradeProposals.list()`\nfilters on it.",
+  "fr": "Quand elle a changé pour la dernière fois, en date ISO 8601 UTC : créée,\nappliquée, application annulée, annulée ou expirée. Le `updatedSince` de\n`tradeProposals.list()` filtre dessus."
  }
 }

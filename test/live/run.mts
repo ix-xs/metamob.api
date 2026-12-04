@@ -67,6 +67,10 @@ const me = await step("me()", async () => {
   for (const name of ["messages_send", "trade_proposals_create"]) {
     if (typeof account.features?.[name] !== "boolean") problems.push(`Account.features.${name} is not a boolean`);
   }
+  const unread = await metamob.unread();
+  shape("UnreadCount", unread, ["unread_count", "has_priority_unread"]);
+  if (!Number.isInteger(unread.unread_count) || unread.unread_count < 0) problems.push(`UnreadCount.unread_count: ${unread.unread_count}`);
+  if (typeof unread.has_priority_unread !== "boolean") problems.push("UnreadCount.has_priority_unread is not a boolean");
   return account;
 });
 if (!me) {
@@ -171,11 +175,13 @@ const slugs = await step("users: search, get, quests, quest", async () => {
 });
 void slugs;
 
-const PROPOSAL = ["id", "sender", "recipient", "status", "server", "quest_template", "sender_quest", "recipient_quest", "monsters_given", "monsters_received", "applications", "cancelled_at", "cancelled_by", "created_at", "expires_at", "read_at"];
+const PROPOSAL = ["id", "sender", "recipient", "status", "server", "quest_template", "sender_quest", "recipient_quest", "monsters_given", "monsters_received", "applications", "cancelled_at", "cancelled_by", "created_at", "updated_at", "expires_at", "read_at"];
 
 function proposal(label: string, item: Record<string, unknown>, extra: string[] = [], optional: string[] = []): void {
   shape(label, item, [...PROPOSAL, ...extra], optional);
   date(`${label}.created_at`, item.created_at);
+  date(`${label}.updated_at`, item.updated_at);
+  if (typeof item.updated_at === "string" && typeof item.created_at === "string" && item.updated_at < item.created_at) problems.push(`${label}.updated_at is before created_at`);
   for (const key of ["cancelled_at", "read_at", "expires_at"]) if (item[key] !== null) date(`${label}.${key}`, item[key]);
   if (item.status !== "pending" && item.expires_at !== null) problems.push(`${label}.expires_at is set on a ${String(item.status)} proposal`);
   if (item.server !== null) shape(`${label}.server`, item.server, ["id", "name", "community", "game_version"]);
@@ -222,6 +228,11 @@ await step("tradeProposals: list, get, filters, apply, unapply and cancel", asyn
   for (const item of recent.items) if (item.status !== "pending") problems.push(`tradeProposals status filter let through ${item.status}`);
   const open = await metamob.tradeProposals.list({ status: "open", limit: 5 });
   for (const item of open.items) if (item.status !== "pending" && item.status !== "half_applied") problems.push(`tradeProposals open filter let through ${item.status}`);
+  if (page.items[1]) {
+    const from = page.items[1].updated_at;
+    const changed = await metamob.tradeProposals.list({ updatedSince: from, limit: 50 });
+    for (const item of changed.items) if (item.updated_at < from) problems.push(`tradeProposals updatedSince let through ${item.updated_at} before ${from}`);
+  }
   await refused("NOT_FOUND", () => metamob.tradeProposals.get(2_000_000_000));
   if (!page.items[0]) return void console.log("      no trade proposal to read");
   const detail = await metamob.tradeProposals.get(page.items[0]);

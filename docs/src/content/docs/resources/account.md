@@ -40,6 +40,22 @@ if (features.trade_proposals_create) {
 
 Sur un compte où il vaut `false`, l'appel répond `FORBIDDEN`. D'autres champs pourront s'ajouter : ignorez ceux que vous ne connaissez pas.
 
+## Les messages non lus
+
+`metamob.unread()` dit combien de messages attendent sans avoir été lus, propositions d'échange comprises, sans parcourir les conversations. Un seul appel, léger, pour savoir s'il y a du nouveau :
+
+```ts
+const { unread_count, has_priority_unread } = await metamob.unread();
+
+if (has_priority_unread) console.log("A message from the Metamob team is waiting");
+if (unread_count > 0) {
+  const conversations = await metamob.conversations.list().all();
+  // ouvrez celles où unread_count > 0
+}
+```
+
+`unread_count` est la somme des `unread_count` de [`conversations.list()`](/resources/conversations/), conversations archivées comprises. `has_priority_unread` vaut `true` quand l'un de ces messages est signalé comme important par l'équipe Metamob.
+
 ## D'une clé à tout le reste
 
 Les points d'accès publics demandent un pseudo, que `me()` donne :
@@ -78,5 +94,6 @@ Chaque export a sa page dans la [référence](/reference/) :
 | [`Account`](/reference/account/) | Le compte auquel appartient une clé API. |
 | [`AccountFeatures`](/reference/account-features/) | Ce que Metamob a ouvert au compte sur demande : `true` quand le point d'accès répond, `false` quand il répondrait `FORBIDDEN`. |
 | [`Avatar`](/reference/avatar/) | Le monstre qu'un joueur a choisi comme avatar. |
+| [`UnreadCount`](/reference/unread-count/) | Combien de messages attendent, non lus, sur le compte. |
 | [`UserSummary`](/reference/user-summary/) | Un joueur tel que le renvoie une recherche ou une correspondance d'échange. |
 <!-- exports:end -->

@@ -3,6 +3,24 @@
 All notable changes to `@ix-xs/metamob.api` are documented here. This project
 adheres to [Semantic Versioning](https://semver.org).
 
+## 5.7.0
+
+Follows the update of the Metamob API of 30 November 2026.
+
+### Added
+
+- `metamob.unread()` (`GET /me/unread`): how many messages wait unread on the
+  account, trade proposals and archived conversations included, and whether
+  one of them is flagged as important. Type `UnreadCount`.
+- `updated_at` on every trade proposal: when it last changed (created,
+  applied, unapplied, cancelled or expired).
+- `updatedSince` filter in `tradeProposals.list()`: the proposals created or
+  changed from a date on, to follow them without reading them all again.
+
+### Changed
+
+- The npm description names the five languages of the names.
+
 ## 5.6.1
 
 - The documentation, its reference and the README are also in Portuguese and

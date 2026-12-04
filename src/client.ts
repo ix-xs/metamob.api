@@ -15,7 +15,7 @@ import { GameVersions, MonsterTypes, QuestTemplates, QuestTypes, Servers } from 
 import { TradeProposals } from "./resources/trade-proposals.js";
 import { Users } from "./resources/users.js";
 import { Zones } from "./resources/zones.js";
-import type { Account } from "./types.js";
+import type { Account, UnreadCount } from "./types.js";
 
 /** Options of the {@link Metamob} client. */
 export interface MetamobOptions {
@@ -125,6 +125,20 @@ export class Metamob {
    */
   async me(options?: RequestOptions): Promise<Account> {
     return (await this.#rest.request<{ data: Account }>(METHODS["me.get"], {}, options)).data;
+  }
+
+  /**
+   * How many messages wait unread on the account, trade proposals included,
+   * without going through the conversations.
+   *
+   * @example
+   * const { unread_count, has_priority_unread } = await metamob.unread();
+   * if (unread_count > 0) {
+   *   const conversations = await metamob.conversations.list().all();
+   * }
+   */
+  async unread(options?: RequestOptions): Promise<UnreadCount> {
+    return (await this.#rest.request<{ data: UnreadCount }>(METHODS["me.unread"], {}, options)).data;
   }
 
   /**

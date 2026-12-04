@@ -26,6 +26,7 @@ const going = await metamob.tradeProposals.list({ status: "open" });
 | `status` | `"pending"`, `"half_applied"`, `"completed"`, `"cancelled"`, oder `"open"` für die noch laufenden: `pending` und `half_applied` |
 | `quest` | Der Slug einer Ihrer Quests |
 | `since` | Ein `Date` oder ein ISO-8601-Datum mit Zeitzone wie `"2026-01-27T14:00:00Z"`: nur die Vorschläge, die ab diesem Moment erstellt wurden, einschließlich |
+| `updatedSince` | Dasselbe Format wie `since`: nur die Vorschläge, die ab diesem Moment erstellt oder geändert wurden, einschließlich (angewendet, Anwendung rückgängig gemacht, abgebrochen, abgelaufen), nach ihrem `updated_at` |
 
 Ein Datum ohne Zeitzone oder eines, das die API nicht lesen könnte, wird vor jeder Anfrage abgelehnt.
 
@@ -184,6 +185,23 @@ setInterval(async () => {
 ```
 
 `read_at` bleibt `null`, bis der Empfänger den Vorschlag auf der Website öffnet.
+
+Um auch zu verfolgen, was sich an bestehenden Vorschlägen ändert (eine Anwendung, ein Abbruch, ein Ablauf), übergeben Sie `updatedSince`: Jeder Vorschlag trägt `updated_at`, das Datum seiner letzten Änderung. Rufen Sie die Liste erneut mit dem neuesten `updated_at` auf, das Sie erhalten haben:
+
+```ts
+let lastUpdate = new Date();
+
+setInterval(async () => {
+  const changed = await metamob.tradeProposals.list({ updatedSince: lastUpdate }).all();
+  for (const proposal of changed) {
+    console.log(`${proposal.id}: ${proposal.status}`);
+    const at = new Date(proposal.updated_at);
+    if (at > lastUpdate) lastUpdate = at;
+  }
+}, 5 * 60_000);
+```
+
+Das übergebene Datum ist eingeschlossen: Der zuletzt gesehene Vorschlag kommt in der nächsten Runde wieder. Merken Sie sich die bereits verarbeiteten `id`, wenn Sie dieses Duplikat stört.
 
 ## Grenzen und Fehler
 

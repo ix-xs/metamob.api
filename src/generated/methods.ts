@@ -5,6 +5,7 @@ import type { MethodSpec } from "../core/rest.js";
 /** Every endpoint of the API, keyed by the name used in cache settings, events and errors. */
 export const METHODS = {
   "me.get": { id: "me.get", verb: "GET", path: "/me", scope: "account" },
+  "me.unread": { id: "me.unread", verb: "GET", path: "/me/unread", scope: "account" },
   "gameVersions.list": { id: "gameVersions.list", verb: "GET", path: "/game-versions", scope: "public" },
   "gameVersions.get": { id: "gameVersions.get", verb: "GET", path: "/game-versions/{id}", scope: "public" },
   "servers.list": { id: "servers.list", verb: "GET", path: "/servers", scope: "public" },

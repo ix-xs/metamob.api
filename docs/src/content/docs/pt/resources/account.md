@@ -40,6 +40,22 @@ if (features.trade_proposals_create) {
 
 Em uma conta onde ele é `false`, a chamada responde `FORBIDDEN`. Outros campos podem surgir: ignore os que você não conhece.
 
+## As mensagens não lidas
+
+`metamob.unread()` diz quantas mensagens esperam não lidas, propostas de troca incluídas, sem percorrer as conversas. Uma única chamada, leve, para saber se há novidade:
+
+```ts
+const { unread_count, has_priority_unread } = await metamob.unread();
+
+if (has_priority_unread) console.log("A message from the Metamob team is waiting");
+if (unread_count > 0) {
+  const conversations = await metamob.conversations.list().all();
+  // abra as que têm unread_count > 0
+}
+```
+
+`unread_count` é a soma dos `unread_count` de [`conversations.list()`](/resources/conversations/), conversas arquivadas incluídas. `has_priority_unread` vale `true` quando uma dessas mensagens está marcada como importante pela equipe do Metamob.
+
 ## De uma chave a todo o resto
 
 Os endpoints públicos precisam de um nome de usuário, que `me()` fornece:
@@ -78,5 +94,6 @@ Cada export tem sua página na [referência](/reference/):
 | [`Account`](/reference/account/) | A conta à qual uma chave de API pertence. |
 | [`AccountFeatures`](/reference/account-features/) | O que o Metamob liberou para uma conta mediante pedido: `true` quando o endpoint responde, `false` quando responderia `FORBIDDEN`. |
 | [`Avatar`](/reference/avatar/) | O monstro que um usuário escolheu como avatar. |
+| [`UnreadCount`](/reference/unread-count/) | Quantas mensagens esperam não lidas na conta. |
 | [`UserSummary`](/reference/user-summary/) | Um usuário como uma busca ou uma correspondência de troca o retorna. |
 <!-- exports:end -->
