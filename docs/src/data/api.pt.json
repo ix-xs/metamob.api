@@ -700,8 +700,8 @@
   "pt": "Marca como lidas todas as mensagens recebidas de um usuário, propostas de troca\nincluídas, e retorna quantas foram marcadas."
  },
  "Conversations.send": {
-  "en": "Sends a private message to a user, 1000 characters at most, and answers it\nas it appears in the conversation.\n\nSending is closed by default: Metamob opens it account by account, on\nrequest. Without it, or when one player blocked the other, the API answers\n`FORBIDDEN`. A message is never retried: after a timeout or a network\nfailure, read the conversation before sending it again.",
-  "pt": "Envia uma mensagem privada a um usuário, 1000 caracteres no máximo, e a retorna\ncomo aparece na conversa.\n\nO envio é fechado por padrão: o Metamob o libera conta por conta, mediante\npedido. Sem isso, ou quando um jogador bloqueou o outro, a API responde\n`FORBIDDEN`. Uma mensagem nunca é repetida: após um tempo esgotado ou uma\nfalha de rede, leia a conversa antes de enviá-la de novo."
+  "en": "Sends a private message to a user, 1000 characters at most, and answers it\nas it appears in the conversation.\n\nIt only goes to a player you already have a conversation with (a message\nor a trade proposal, sent or received): the first contact is made on the\nsite. Otherwise, or when one player blocked the other, the API answers\n`FORBIDDEN`. A message is never retried: after a timeout or a network\nfailure, read the conversation before sending it again.",
+  "pt": "Envia uma mensagem privada a um usuário, 1000 caracteres no máximo, e a retorna\ncomo aparece na conversa.\n\nSó vai para um jogador com quem você já tem uma conversa (uma mensagem ou uma\nproposta, enviada ou recebida): o primeiro contato se faz no site. Senão, ou quando um jogador bloqueou o outro, a API responde\n`FORBIDDEN`. Uma mensagem nunca é repetida: após um tempo esgotado ou uma\nfalha de rede, leia a conversa antes de enviá-la de novo."
  },
  "MessagesParams": {
   "en": "Where to start reading a conversation.",
@@ -1080,8 +1080,8 @@
   "pt": "Desfaz o seu lado de uma proposta, até 2 horas depois de aplicá-lo\n(`viewer.unapply_until`): o que você deu volta para a sua missão e o que\nvocê recebeu sai dela, nas quantidades que realmente foram movidas. O outro\njogador não é alterado nem avisado. Permitido mesmo quando a proposta foi\ncancelada depois; quando não foi, você pode aplicá-la ou cancelá-la de novo.\nDepois do prazo, ou em uma proposta que você não aplicou, é um\n`CONFLICT`. Nunca repetida."
  },
  "TradeProposals.create": {
-  "en": "Proposes a trade to a player from one of your quests, and answers the\nproposal with your side of it, like `get()`. Monsters are an id, a name or\na monster.\n\nSending is closed by default: Metamob opens it account by account, on\nrequest. Without it, or when one player blocked the other, the API answers\n`FORBIDDEN`. Quests of different kinds or servers, a monster not in the\nquest, more copies than you own, or a quantity out of bounds give\n`BAD_REQUEST`. A proposal is never\nretried: after a timeout or a network failure, check `list()` before\nproposing again.",
-  "pt": "Propõe uma troca a um jogador a partir de uma das suas missões, e retorna a\nproposta com o seu lado dela, como `get()`. Os monstros são um identificador, um nome ou\num monstro.\n\nO envio é fechado por padrão: o Metamob o libera conta por conta, mediante\npedido. Sem isso, ou quando um jogador bloqueou o outro, a API responde\n`FORBIDDEN`. Missões de tipos ou servidores diferentes, um monstro que não está na\nmissão, mais exemplares do que você possui, ou uma quantidade fora dos limites dão\n`BAD_REQUEST`. Uma proposta nunca é\nrepetida: após um tempo esgotado ou uma falha de rede, verifique `list()` antes de\npropor de novo."
+  "en": "Proposes a trade to a player from one of your quests, and answers the\nproposal with your side of it, like `get()`. Monsters are an id, a name or\na monster.\n\nIt only goes to a player you already have a conversation with (a message\nor a trade proposal, sent or received): the first contact is made on the\nsite. Otherwise, or when one player blocked the other, the API answers\n`FORBIDDEN`. Quests of different kinds or servers, a monster not in the\nquest, more copies than you own, or a quantity out of bounds give\n`BAD_REQUEST`. A proposal is never\nretried: after a timeout or a network failure, check `list()` before\nproposing again.",
+  "pt": "Propõe uma troca a um jogador a partir de uma das suas missões, e retorna a\nproposta com o seu lado dela, como `get()`. Os monstros são um identificador, um nome ou\num monstro.\n\nSó vai para um jogador com quem você já tem uma conversa (uma mensagem ou uma\nproposta, enviada ou recebida): o primeiro contato se faz no site. Senão, ou quando um jogador bloqueou o outro, a API responde\n`FORBIDDEN`. Missões de tipos ou servidores diferentes, um monstro que não está na\nmissão, mais exemplares do que você possui, ou uma quantidade fora dos limites dão\n`BAD_REQUEST`. Uma proposta nunca é\nrepetida: após um tempo esgotado ou uma falha de rede, verifique `list()` antes de\npropor de novo."
  },
  "SubzoneParams": {
   "en": "Says which zone a subzone belongs to, for a subzone newer than the package.",
@@ -1472,8 +1472,8 @@
   "pt": "Data ISO 8601 em UTC."
  },
  "AccountFeatures": {
-  "en": "What Metamob opened to an account on request: `true` when the endpoint\nanswers, `false` when it would answer `FORBIDDEN`. More may come.",
-  "pt": "O que o Metamob liberou para uma conta mediante pedido: `true` quando o endpoint\nresponde, `false` quando responderia `FORBIDDEN`. Outros podem vir."
+  "en": "What sending is open to the account. Sending messages and trade proposals\nis open to every account, so both are always `true`: the API keeps them for\nthe applications that read them. More may come.",
+  "pt": "O que o envio tem liberado na conta. O envio de mensagens e de propostas de troca\nestá liberado para todas as contas, então os dois valem sempre `true`: a API os mantém para\nos aplicativos que os leem. Outros podem surgir."
  },
  "AccountFeatures.messages_send": {
   "en": "`conversations.send()`.",
@@ -1488,8 +1488,8 @@
   "pt": "A conta à qual uma chave de API pertence."
  },
  "Account.features": {
-  "en": "Sending messages and trade proposals, opened account by account.",
-  "pt": "O envio de mensagens e de propostas de troca, liberado conta por conta."
+  "en": "What sending is open to the account: always `true` for both now.",
+  "pt": "O que o envio tem liberado na conta: agora sempre `true` para os dois."
  },
  "QuestBase": {
   "en": "What every quest carries, whoever looks at it.",

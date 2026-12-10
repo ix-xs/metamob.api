@@ -206,8 +206,9 @@ export class TradeProposals {
    * proposal with your side of it, like `get()`. Monsters are an id, a name or
    * a monster.
    *
-   * Sending is closed by default: Metamob opens it account by account, on
-   * request. Without it, or when one player blocked the other, the API answers
+   * It only goes to a player you already have a conversation with (a message
+   * or a trade proposal, sent or received): the first contact is made on the
+   * site. Otherwise, or when one player blocked the other, the API answers
    * `FORBIDDEN`. Quests of different kinds or servers, a monster not in the
    * quest, more copies than you own, or a quantity out of bounds give
    * `BAD_REQUEST`. A proposal is never

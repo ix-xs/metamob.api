@@ -17,7 +17,7 @@ Explained in [Account](/resources/account/).
 
 | Method | What it does |
 | --- | --- |
-| `metamob.me()`<br />`me.get` | The account an API key belongs to: username, bio, avatar, last activity, and what sending is opened to it.<br />`GET /me` |
+| `metamob.me()`<br />`me.get` | The account an API key belongs to: username, bio, avatar and last activity.<br />`GET /me` |
 | `metamob.unread()`<br />`me.unread` | How many messages wait unread on the account, trade proposals included, and whether one of them is flagged as important.<br />`GET /me/unread` |
 
 ## Your quests
@@ -77,7 +77,7 @@ Explained in [Conversations](/resources/conversations/).
 | `metamob.conversations.list({ status })`<br />`conversations.list` | The conversations of the account, one per correspondent, most recent first.<br />`GET /conversations`, *list*, 50 per page |
 | `metamob.conversations.messages(username)`<br />`conversations.messages` | The messages and trade proposals exchanged with a user, most recent first.<br />`GET /conversations/{username}`, *list*, 50 per page, by cursor |
 | `metamob.conversations.markAsRead(username)`<br />`conversations.markAsRead` | Marks as read every message received from a user, and says how many were.<br />`POST /conversations/{username}/read` |
-| `metamob.conversations.send(username, content)`<br />`conversations.send` | Sends a private message to a user. Sending is opened account by account by Metamob.<br />`POST /conversations/{username}/messages` |
+| `metamob.conversations.send(username, content)`<br />`conversations.send` | Sends a private message to a user you already have a conversation with.<br />`POST /conversations/{username}/messages` |
 
 ## Trade proposals
 
@@ -87,7 +87,7 @@ Explained in [Trade proposals](/resources/trade-proposals/).
 | --- | --- |
 | `metamob.tradeProposals.list({ direction, status, quest, since, updatedSince })`<br />`tradeProposals.list` | The trade proposals the account sent and received, most recent first, filtered by direction, status, quest, creation date or last change.<br />`GET /trade-proposals`, *list*, 50 per page, by cursor |
 | `metamob.tradeProposals.get(id)`<br />`tradeProposals.get` | One trade proposal, with your side of it: your role, whether you applied it, and what leaves and enters your quest.<br />`GET /trade-proposals/{id}` |
-| `metamob.tradeProposals.create({ recipient, sender_quest, recipient_quest, monsters_given, monsters_received })`<br />`tradeProposals.create` | Proposes a trade to a user from one of your quests. Sending is opened account by account by Metamob.<br />`POST /trade-proposals` |
+| `metamob.tradeProposals.create({ recipient, sender_quest, recipient_quest, monsters_given, monsters_received })`<br />`tradeProposals.create` | Proposes a trade, from one of your quests, to a user you already have a conversation with.<br />`POST /trade-proposals` |
 | `metamob.tradeProposals.apply(id, { allowPartial })`<br />`tradeProposals.apply` | Applies your side of a trade proposal to your quest, as the sender or the recipient.<br />`POST /trade-proposals/{id}/apply` |
 | `metamob.tradeProposals.cancel(id)`<br />`tradeProposals.cancel` | Cancels a trade proposal you sent, or declines one you received, as long as you have not applied it.<br />`POST /trade-proposals/{id}/cancel` |
 | `metamob.tradeProposals.unapply(id)`<br />`tradeProposals.unapply` | Undoes your side of a trade proposal within 2 hours of applying it: your quest gets back what it had before.<br />`POST /trade-proposals/{id}/unapply` |

@@ -17,7 +17,7 @@ Von der API, als `MetamobApiError`:
 | --- | --- | --- | --- |
 | `BAD_REQUEST` | 400, 422 | Ein Parameter, den die API ablehnt | Nein |
 | `UNAUTHORIZED` | 401 | Der Schlüssel fehlt, ist ungültig oder wurde widerrufen | Nein |
-| `FORBIDDEN` | 403 | Der Schlüssel darf das nicht: Das Senden ist für das Konto nicht freigeschaltet, oder einer der beiden Spieler hat den anderen blockiert | Nein |
+| `FORBIDDEN` | 403 | Der Schlüssel darf das nicht: Mit diesem Spieler gibt es noch keine Unterhaltung, oder einer der beiden Spieler hat den anderen blockiert | Nein |
 | `NOT_FOUND` | 404 | Es existiert nicht, oder es gehört nicht Ihnen: eine Quest eines anderen Kontos, eine versteckte Quest, ein gelöschter Spieler | Nein |
 | `CONFLICT` | 409 | Der Zustand erlaubt es nicht: ein Vorschlag, der bereits abgebrochen oder von Ihnen bereits angewendet wurde, oder einer, für den Ihnen Exemplare fehlen | Nein |
 | `RATE_LIMITED` | 429 | Mehr als 60 Anfragen in einer Minute mit diesem Schlüssel, oder die Anti-Spam-Limits der Website bei einer Nachricht oder einem Vorschlag | Ja, außer bei einer Nachricht oder einem Vorschlag |

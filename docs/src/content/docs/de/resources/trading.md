@@ -117,7 +117,7 @@ for await (const monster of metamob.quests.monsters(slug, { trade: "manual" })) 
 
 ## Vorschläge
 
-Die gesendeten und empfangenen Vorschläge lesen Sie mit [`tradeProposals.list()`](/resources/trade-proposals/), und sie erscheinen auch in Ihren [Unterhaltungen](/resources/conversations/#trade-proposals). [`tradeProposals.create()`](/resources/trade-proposals/#making-a-proposal) sendet einen, wenn das Senden für das Konto freigeschaltet ist. `apply()` wendet Ihre Seite an, `unapply()` macht sie innerhalb von 2 Stunden rückgängig, und `cancel()` bricht den Vorschlag ab oder lehnt ihn ab.
+Die gesendeten und empfangenen Vorschläge lesen Sie mit [`tradeProposals.list()`](/resources/trade-proposals/), und sie erscheinen auch in Ihren [Unterhaltungen](/resources/conversations/#trade-proposals). [`tradeProposals.create()`](/resources/trade-proposals/#making-a-proposal) sendet einen, an einen Spieler, mit dem Sie bereits eine Unterhaltung haben. `apply()` wendet Ihre Seite an, `unapply()` macht sie innerhalb von 2 Stunden rückgängig, und `cancel()` bricht den Vorschlag ab oder lehnt ihn ab.
 
 ## Grenzen und Fehler
 

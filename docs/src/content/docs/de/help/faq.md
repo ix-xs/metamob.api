@@ -49,7 +49,7 @@ Französisch, Englisch, Spanisch, Portugiesisch und Deutsch. Jedes Monster, jede
 
 ## Kann es eine Quest erstellen, eine Nachricht senden oder einen Tausch vorschlagen?
 
-Es kann eine Nachricht senden und einen Tausch vorschlagen, sobald Metamob das Senden für Ihr Konto freigeschaltet hat: siehe [Unterhaltungen](/resources/conversations/#sending-a-message) und [Tauschvorschläge](/resources/trade-proposals/#making-a-proposal). Es schreibt auch in Ihre Quests: Einstellungen, Mengen und manuelle Tauscheinstellungen. Es kann außerdem einen Vorschlag anwenden, Ihre Seite innerhalb von 2 Stunden rückgängig machen oder ihn abbrechen. Eine Quest wird auf der Website erstellt.
+Es kann eine Nachricht senden und einen Tausch vorschlagen, an einen Spieler, mit dem Sie bereits eine Unterhaltung haben: siehe [Unterhaltungen](/resources/conversations/#sending-a-message) und [Tauschvorschläge](/resources/trade-proposals/#making-a-proposal). Es schreibt auch in Ihre Quests: Einstellungen, Mengen und manuelle Tauscheinstellungen. Es kann außerdem einen Vorschlag anwenden, Ihre Seite innerhalb von 2 Stunden rückgängig machen oder ihn abbrechen. Eine Quest wird auf der Website erstellt.
 
 ## Kann ich die Quests anderer Spieler verwalten?
 

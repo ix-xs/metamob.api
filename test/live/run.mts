@@ -262,7 +262,7 @@ await step("errors: the message is in messages.error", async () => {
   }
 });
 
-await step("sending: closed, or addressed to nobody", async () => {
+await step("sending: addressed to nobody, nothing sent", async () => {
   // A player who does not exist, so nothing is sent.
   const nobody = "zz-nobody-zz-0000";
   const attempts: [string, () => Promise<unknown>][] = [
@@ -275,8 +275,8 @@ await step("sending: closed, or addressed to nobody", async () => {
       problems.push(`${name} to a player who does not exist succeeded`);
     } catch (error) {
       if (!(error instanceof MetamobApiError)) throw error;
-      if (error.code === "FORBIDDEN") console.log(`      ${name}: sending is not opened on this account (${error.message})`);
-      else if (error.code === "NOT_FOUND" && error.messages.error) console.log(`      ${name}: sending is opened, ${error.messages.error}`);
+      if (error.code === "FORBIDDEN") console.log(`      ${name}: refused (${error.message})`);
+      else if (error.code === "NOT_FOUND" && error.messages.error) console.log(`      ${name}: ${error.messages.error}`);
       else problems.push(`${name}: expected FORBIDDEN or NOT_FOUND with a message, got ${error.status} ${error.code} ${JSON.stringify(error.messages)}`);
     }
   }

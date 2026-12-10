@@ -5,7 +5,7 @@ sidebar:
   order: 8
 ---
 
-Una propuesta de intercambio sale de una de tus misiones, hacia otro jugador. La API permite leerlas, aplicar tu lado, deshacerlo o cancelarlas, y enviarlas cuando el envío está abierto en la cuenta. Cada una aparece también en la [conversación](/resources/conversations/#trade-proposals) con ese jugador.
+Una propuesta de intercambio sale de una de tus misiones, hacia otro jugador. La API permite leerlas, aplicar tu lado, deshacerlo o cancelarlas, y enviarlas a un jugador con el que ya tienes una conversación. Cada una aparece también en la [conversación](/resources/conversations/#trade-proposals) con ese jugador.
 
 ## Listar las propuestas
 
@@ -101,7 +101,7 @@ if (match) {
 `recipient`, `sender_quest` y `recipient_quest` son obligatorios. `recipient_quest` es el slug de la misión del otro jugador, que `quests.matches()` da para cada socio. Las dos misiones deben ser del mismo tipo y estar en el mismo servidor. Hace falta al menos un monstruo, de un lado o del otro, y 200 como máximo en cada lado.
 
 :::note
-El envío está cerrado por defecto: Metamob lo abre cuenta por cuenta, a petición, y sin eso la API responde `FORBIDDEN`. [`features`](/resources/account/#what-the-account-can-do) dice si lo está. Las reglas son las del sitio: `FORBIDDEN` cuando uno de los dos jugadores ha bloqueado al otro, `RATE_LIMITED` por encima de los límites antispam.
+Como con los mensajes, una propuesta solo va a un jugador con el que ya tienes una conversación: el primer contacto se hace en el sitio, y si no la API responde `FORBIDDEN`. Las reglas son las del sitio: `FORBIDDEN` cuando uno de los dos jugadores ha bloqueado al otro, `RATE_LIMITED` por encima de los límites antispam.
 :::
 
 Una propuesta nunca se reintenta, sea cual sea el fallo: enviada dos veces, existiría por duplicado. Después de un tiempo agotado o un corte de red, consulta `list({ direction: "sent" })` antes de reenviarla.

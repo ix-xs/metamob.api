@@ -17,7 +17,7 @@ Siehe [Konto](/resources/account/).
 
 | Methode | Was sie tut |
 | --- | --- |
-| `metamob.me()`<br />`me.get` | Das Konto, zu dem ein API-Schlüssel gehört: Benutzername, Bio, Avatar, letzte Aktivität und welche Sendefunktionen für es freigeschaltet sind.<br />`GET /me` |
+| `metamob.me()`<br />`me.get` | Das Konto, zu dem ein API-Schlüssel gehört: Benutzername, Bio, Avatar und letzte Aktivität.<br />`GET /me` |
 | `metamob.unread()`<br />`me.unread` | Wie viele ungelesene Nachrichten auf dem Konto warten, Tauschvorschläge eingeschlossen, und ob eine davon als wichtig markiert ist.<br />`GET /me/unread` |
 
 ## Ihre Quests
@@ -77,7 +77,7 @@ Siehe [Unterhaltungen](/resources/conversations/).
 | `metamob.conversations.list({ status })`<br />`conversations.list` | Die Unterhaltungen des Kontos, eine pro Gesprächspartner, die neueste zuerst.<br />`GET /conversations`, *Liste*, 50 pro Seite |
 | `metamob.conversations.messages(username)`<br />`conversations.messages` | Die mit einem Benutzer ausgetauschten Nachrichten und Tauschvorschläge, die neuesten zuerst.<br />`GET /conversations/{username}`, *Liste*, 50 pro Seite, per Cursor |
 | `metamob.conversations.markAsRead(username)`<br />`conversations.markAsRead` | Markiert alle von einem Benutzer erhaltenen Nachrichten als gelesen und gibt an, wie viele es waren.<br />`POST /conversations/{username}/read` |
-| `metamob.conversations.send(username, content)`<br />`conversations.send` | Sendet einem Benutzer eine private Nachricht. Das Senden wird von Metamob Konto für Konto freigeschaltet.<br />`POST /conversations/{username}/messages` |
+| `metamob.conversations.send(username, content)`<br />`conversations.send` | Sendet eine private Nachricht an einen Benutzer, mit dem Sie bereits eine Unterhaltung haben.<br />`POST /conversations/{username}/messages` |
 
 ## Tauschvorschläge
 
@@ -87,7 +87,7 @@ Siehe [Tauschvorschläge](/resources/trade-proposals/).
 | --- | --- |
 | `metamob.tradeProposals.list({ direction, status, quest, since, updatedSince })`<br />`tradeProposals.list` | Die Tauschvorschläge, die das Konto gesendet und empfangen hat, die neuesten zuerst, gefiltert nach Richtung, Status, Quest, Erstellungsdatum oder letzter Änderung.<br />`GET /trade-proposals`, *Liste*, 50 pro Seite, per Cursor |
 | `metamob.tradeProposals.get(id)`<br />`tradeProposals.get` | Ein Tauschvorschlag, mit Ihrem Teil davon: Ihre Rolle, ob Sie ihn angewendet haben, und was Ihre Quest verlässt und in sie kommt.<br />`GET /trade-proposals/{id}` |
-| `metamob.tradeProposals.create({ recipient, sender_quest, recipient_quest, monsters_given, monsters_received })`<br />`tradeProposals.create` | Schlägt einem Benutzer einen Tausch aus einer Ihrer Quests vor. Das Senden wird von Metamob Konto für Konto freigeschaltet.<br />`POST /trade-proposals` |
+| `metamob.tradeProposals.create({ recipient, sender_quest, recipient_quest, monsters_given, monsters_received })`<br />`tradeProposals.create` | Schlägt einen Tausch aus einer Ihrer Quests an einen Benutzer vor, mit dem Sie bereits eine Unterhaltung haben.<br />`POST /trade-proposals` |
 | `metamob.tradeProposals.apply(id, { allowPartial })`<br />`tradeProposals.apply` | Wendet Ihren Teil eines Tauschvorschlags auf Ihre Quest an, als Absender oder als Empfänger.<br />`POST /trade-proposals/{id}/apply` |
 | `metamob.tradeProposals.cancel(id)`<br />`tradeProposals.cancel` | Bricht einen Tauschvorschlag ab, den Sie gesendet haben, oder lehnt einen ab, den Sie erhalten haben, solange Sie ihn nicht angewendet haben.<br />`POST /trade-proposals/{id}/cancel` |
 | `metamob.tradeProposals.unapply(id)`<br />`tradeProposals.unapply` | Macht Ihren Teil eines Tauschvorschlags innerhalb von 2 Stunden nach dem Anwenden rückgängig: Ihre Quest erhält zurück, was sie vorher hatte.<br />`POST /trade-proposals/{id}/unapply` |

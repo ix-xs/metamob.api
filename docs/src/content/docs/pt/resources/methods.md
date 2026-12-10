@@ -17,7 +17,7 @@ Veja [Conta](/resources/account/).
 
 | Método | O que faz |
 | --- | --- |
-| `metamob.me()`<br />`me.get` | A conta à qual uma chave de API pertence: nome de usuário, bio, avatar, última atividade e o envio liberado para ela.<br />`GET /me` |
+| `metamob.me()`<br />`me.get` | A conta à qual uma chave de API pertence: nome de usuário, bio, avatar e última atividade.<br />`GET /me` |
 | `metamob.unread()`<br />`me.unread` | Quantas mensagens esperam não lidas na conta, propostas de troca incluídas, e se uma delas está marcada como importante.<br />`GET /me/unread` |
 
 ## Suas missões
@@ -77,7 +77,7 @@ Veja [Conversas](/resources/conversations/).
 | `metamob.conversations.list({ status })`<br />`conversations.list` | As conversas da conta, uma por interlocutor, a mais recente primeiro.<br />`GET /conversations`, *lista*, 50 por página |
 | `metamob.conversations.messages(username)`<br />`conversations.messages` | As mensagens e as propostas de troca entre a conta e um usuário, as mais recentes primeiro.<br />`GET /conversations/{username}`, *lista*, 50 por página, por cursor |
 | `metamob.conversations.markAsRead(username)`<br />`conversations.markAsRead` | Marca como lidas todas as mensagens recebidas de um usuário, e diz quantas eram.<br />`POST /conversations/{username}/read` |
-| `metamob.conversations.send(username, content)`<br />`conversations.send` | Envia uma mensagem privada a um usuário. O Metamob libera o envio conta por conta.<br />`POST /conversations/{username}/messages` |
+| `metamob.conversations.send(username, content)`<br />`conversations.send` | Envia uma mensagem privada a um usuário com quem você já tem uma conversa.<br />`POST /conversations/{username}/messages` |
 
 ## Propostas de troca
 
@@ -87,7 +87,7 @@ Veja [Propostas de troca](/resources/trade-proposals/).
 | --- | --- |
 | `metamob.tradeProposals.list({ direction, status, quest, since, updatedSince })`<br />`tradeProposals.list` | As propostas de troca que a conta enviou e recebeu, da mais recente à mais antiga, filtradas por sentido, estado, missão, data de criação ou última alteração.<br />`GET /trade-proposals`, *lista*, 50 por página, por cursor |
 | `metamob.tradeProposals.get(id)`<br />`tradeProposals.get` | Uma proposta de troca, com o seu lado dela: seu papel, se você o aplicou, e o que sai e o que entra na sua missão.<br />`GET /trade-proposals/{id}` |
-| `metamob.tradeProposals.create({ recipient, sender_quest, recipient_quest, monsters_given, monsters_received })`<br />`tradeProposals.create` | Propõe uma troca a um usuário a partir de uma das suas missões. O Metamob libera o envio conta por conta.<br />`POST /trade-proposals` |
+| `metamob.tradeProposals.create({ recipient, sender_quest, recipient_quest, monsters_given, monsters_received })`<br />`tradeProposals.create` | Propõe uma troca, a partir de uma das suas missões, a um usuário com quem você já tem uma conversa.<br />`POST /trade-proposals` |
 | `metamob.tradeProposals.apply(id, { allowPartial })`<br />`tradeProposals.apply` | Aplica o seu lado de uma proposta de troca à sua missão, como remetente ou como destinatário.<br />`POST /trade-proposals/{id}/apply` |
 | `metamob.tradeProposals.cancel(id)`<br />`tradeProposals.cancel` | Cancela uma proposta de troca que você enviou, ou recusa uma que você recebeu, desde que você não a tenha aplicado.<br />`POST /trade-proposals/{id}/cancel` |
 | `metamob.tradeProposals.unapply(id)`<br />`tradeProposals.unapply` | Desfaz o seu lado de uma proposta de troca até 2 horas depois de aplicá-lo: sua missão recupera o que tinha antes.<br />`POST /trade-proposals/{id}/unapply` |

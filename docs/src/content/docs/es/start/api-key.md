@@ -15,7 +15,7 @@ La clave pertenece a tu cuenta. Cada llamada hecha con ella se hace en tu nombre
 | --- | --- |
 | Monstruos, zonas, servidores, plantillas de misión | `metamob.me()` |
 | Perfiles y misiones públicos de cualquier jugador | `metamob.quests`: ajustes, monstruos, coincidencias, progreso y escrituras |
-| Eventos Kralamar | `metamob.conversations` y `metamob.tradeProposals`. Metamob abre el envío de mensajes y de propuestas cuenta por cuenta |
+| Eventos Kralamar | `metamob.conversations` y `metamob.tradeProposals`. Los mensajes y las propuestas solo van a un jugador con el que ya tienes una conversación |
 
 La API pide una clave para cada llamada, incluso para los datos públicos.
 

@@ -110,7 +110,7 @@ console.log(message.id, message.created_at);
 ```
 
 :::note
-Das Senden ist standardmäßig gesperrt: Metamob schaltet es Konto für Konto frei, auf Anfrage, und ohne Freischaltung antwortet die API `FORBIDDEN`. [`features`](/resources/account/#what-the-account-can-do) sagt, ob es freigeschaltet ist. Die Regeln sind die der Website: ebenfalls `FORBIDDEN`, wenn einer der beiden Spieler den anderen blockiert hat, `RATE_LIMITED` jenseits der Anti-Spam-Limits.
+Sie können nur einem Spieler schreiben, mit dem Sie bereits eine Unterhaltung haben (eine Nachricht oder ein Vorschlag, gesendet oder empfangen): Der erste Kontakt erfolgt auf der Website, sonst antwortet die API `FORBIDDEN`. Die Regeln sind die der Website: ebenfalls `FORBIDDEN`, wenn einer der beiden Spieler den anderen blockiert hat, `RATE_LIMITED` jenseits der Anti-Spam-Limits.
 :::
 
 Eine Nachricht wird nie wiederholt, egal welcher Fehler: Zweimal gesendet, käme sie zweimal an. Lesen Sie nach einer Zeitüberschreitung oder einem Netzwerkfehler die Unterhaltung, bevor Sie sie erneut senden.

@@ -49,7 +49,7 @@ Francês, inglês, espanhol, português e alemão. Todo monstro, zona e subzona 
 
 ## Ela pode criar uma missão, enviar uma mensagem ou propor uma troca?
 
-Ela pode enviar uma mensagem e propor uma troca, depois que o Metamob liberar o envio na sua conta: veja [Conversas](/resources/conversations/#sending-a-message) e [Propostas de troca](/resources/trade-proposals/#making-a-proposal). Ela também escreve nas suas missões: configurações, quantidades e configurações manuais de troca. Também pode aplicar uma proposta, desfazer o seu lado em até 2 horas, ou cancelá-la. Criar uma missão se faz no site.
+Ela pode enviar uma mensagem e propor uma troca, para um jogador com quem você já tem uma conversa: veja [Conversas](/resources/conversations/#sending-a-message) e [Propostas de troca](/resources/trade-proposals/#making-a-proposal). Ela também escreve nas suas missões: configurações, quantidades e configurações manuais de troca. Também pode aplicar uma proposta, desfazer o seu lado em até 2 horas, ou cancelá-la. Criar uma missão se faz no site.
 
 ## Posso gerenciar as missões de outros jogadores?
 

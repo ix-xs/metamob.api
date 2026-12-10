@@ -15,7 +15,7 @@ La clé appartient à votre compte. Chaque appel fait avec elle est fait en votr
 | --- | --- |
 | Monstres, zones, serveurs, modèles de quête | `metamob.me()` |
 | Profils et quêtes publics de n'importe quel joueur | `metamob.quests` : réglages, monstres, partenaires, progression et écritures |
-| Événements Kralamoure | `metamob.conversations` et `metamob.tradeProposals`. L'envoi de messages et de propositions est ouvert compte par compte par Metamob |
+| Événements Kralamoure | `metamob.conversations` et `metamob.tradeProposals`. Les messages et les propositions ne partent que vers un joueur avec qui vous avez déjà une conversation |
 
 L'API demande une clé pour chaque appel, même pour les données publiques.
 

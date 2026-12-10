@@ -82,8 +82,9 @@ export class Conversations {
    * Sends a private message to a user, 1000 characters at most, and answers it
    * as it appears in the conversation.
    *
-   * Sending is closed by default: Metamob opens it account by account, on
-   * request. Without it, or when one player blocked the other, the API answers
+   * It only goes to a player you already have a conversation with (a message
+   * or a trade proposal, sent or received): the first contact is made on the
+   * site. Otherwise, or when one player blocked the other, the API answers
    * `FORBIDDEN`. A message is never retried: after a timeout or a network
    * failure, read the conversation before sending it again.
    *

@@ -3,6 +3,18 @@
 All notable changes to `@ix-xs/metamob.api` are documented here. This project
 adheres to [Semantic Versioning](https://semver.org).
 
+## 5.7.1
+
+Follows the update of the Metamob API of 9 December 2026. Nothing changes in
+the code: only what the documentation and the types say.
+
+- Sending messages and trade proposals is open to every account, but only to a
+  player you already have a conversation with (a message or a proposal, sent or
+  received). `conversations.send()` and `tradeProposals.create()` answer
+  `FORBIDDEN` otherwise.
+- `features` of `metamob.me()` stays for the applications that read it: both
+  its fields are always `true` now.
+
 ## 5.7.0
 
 Follows the update of the Metamob API of 30 November 2026.

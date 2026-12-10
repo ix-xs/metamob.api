@@ -49,7 +49,7 @@ French, English, Spanish, Portuguese and German. Every monster, zone and subzone
 
 ## Can it create a quest, send a message or propose a trade?
 
-It can send a message and propose a trade, once Metamob has opened sending on your account: see [Conversations](/resources/conversations/#sending-a-message) and [Trade proposals](/resources/trade-proposals/#making-a-proposal). It also writes to your quests: settings, quantities and manual trade settings. It can also apply a proposal, undo your side within 2 hours, or cancel it. Creating a quest is done on the site.
+It can send a message and propose a trade, to a player you already have a conversation with: see [Conversations](/resources/conversations/#sending-a-message) and [Trade proposals](/resources/trade-proposals/#making-a-proposal). It also writes to your quests: settings, quantities and manual trade settings. It can also apply a proposal, undo your side within 2 hours, or cancel it. Creating a quest is done on the site.
 
 ## Can I manage the quests of other players?
 

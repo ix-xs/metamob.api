@@ -219,8 +219,9 @@ export interface UserSummary {
 }
 
 /**
- * What Metamob opened to an account on request: `true` when the endpoint
- * answers, `false` when it would answer `FORBIDDEN`. More may come.
+ * What sending is open to the account. Sending messages and trade proposals
+ * is open to every account, so both are always `true`: the API keeps them for
+ * the applications that read them. More may come.
  */
 export interface AccountFeatures {
   /** `conversations.send()`. */
@@ -233,7 +234,7 @@ export interface AccountFeatures {
 /** The account an API key belongs to. */
 export interface Account extends UserSummary {
   bio: string;
-  /** Sending messages and trade proposals, opened account by account. */
+  /** What sending is open to the account: always `true` for both now. */
   features: AccountFeatures;
 }
 

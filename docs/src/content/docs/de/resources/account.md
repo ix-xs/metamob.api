@@ -7,7 +7,7 @@ sidebar:
 
 ## Was zurückkommt
 
-`metamob.me()` gibt den Benutzernamen, die Bio, den Avatar und die letzte Aktivität des Kontos des Schlüssels zurück, sowie das, was Metamob dafür freigeschaltet hat. Nichts Privates: Es ist das, was das öffentliche Profil zeigt, ohne die Quests.
+`metamob.me()` gibt den Benutzernamen, die Bio, den Avatar und die letzte Aktivität des Kontos des Schlüssels zurück, sowie das, was dafür freigeschaltet ist. Nichts Privates: Es ist das, was das öffentliche Profil zeigt, ohne die Quests.
 
 ```ts
 const me = await metamob.me();
@@ -23,22 +23,20 @@ if (me.avatar) {
 
 ## Was das Konto tun kann
 
-Das Senden von Nachrichten und Tauschvorschlägen schaltet Metamob Konto für Konto frei, auf Anfrage. `features` sagt, was freigeschaltet ist, um das Senden in Ihrer Anwendung anzuzeigen oder auszublenden, ohne den Aufruf zu versuchen:
+Das Senden von Nachrichten und Tauschvorschlägen ist für alle Konten freigeschaltet, aber nur an einen Spieler, mit dem Sie bereits eine Unterhaltung haben (eine Nachricht oder ein Vorschlag, gesendet oder empfangen): Der erste Kontakt erfolgt auf der Website. `features` bleibt für die Anwendungen erhalten, die es lesen, und seine beiden Felder sind jetzt immer `true`:
 
 ```ts
 const { features } = await metamob.me();
 
-if (features.trade_proposals_create) {
-  // den Button anzeigen, der einen Vorschlag sendet
-}
+console.log(features.messages_send, features.trade_proposals_create); // true true
 ```
 
-| Feld | `true`, wenn dieser Aufruf freigeschaltet ist |
+| Feld | Aufruf |
 | --- | --- |
 | `messages_send` | `conversations.send()` |
 | `trade_proposals_create` | `tradeProposals.create()` |
 
-Bei einem Konto, wo es `false` ist, antwortet der Aufruf `FORBIDDEN`. Weitere Felder können hinzukommen: Ignorieren Sie die, die Sie nicht kennen.
+Weitere Felder können hinzukommen: Ignorieren Sie die, die Sie nicht kennen.
 
 ## Ungelesene Nachrichten
 
@@ -92,7 +90,7 @@ Jeder Export hat seine Seite in der [Referenz](/reference/):
 | Export | Wofür er dient |
 | --- | --- |
 | [`Account`](/reference/account/) | Das Konto, zu dem ein API-Schlüssel gehört. |
-| [`AccountFeatures`](/reference/account-features/) | Was Metamob einem Konto auf Anfrage freigeschaltet hat: `true`, wenn der Endpunkt antwortet, `false`, wenn er `FORBIDDEN` antworten würde. |
+| [`AccountFeatures`](/reference/account-features/) | Was das Senden für das Konto freigeschaltet hat. |
 | [`Avatar`](/reference/avatar/) | Das Monster, das ein Benutzer als Avatar gewählt hat. |
 | [`UnreadCount`](/reference/unread-count/) | Wie viele ungelesene Nachrichten auf dem Konto warten. |
 | [`UserSummary`](/reference/user-summary/) | Ein Benutzer, wie eine Suche oder ein Tauschtreffer ihn zurückgibt. |

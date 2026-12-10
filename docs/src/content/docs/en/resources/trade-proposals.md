@@ -5,7 +5,7 @@ sidebar:
   order: 8
 ---
 
-A trade proposal goes from one of your quests to another player. The API lets you read them, apply your side, undo it or cancel them, and send them when sending is opened on the account. Each one also appears in the [conversation](/resources/conversations/#trade-proposals) with that player.
+A trade proposal goes from one of your quests to another player. The API lets you read them, apply your side, undo it or cancel them, and send them to a player you already have a conversation with. Each one also appears in the [conversation](/resources/conversations/#trade-proposals) with that player.
 
 ## Listing proposals
 
@@ -101,7 +101,7 @@ if (match) {
 `recipient`, `sender_quest` and `recipient_quest` are required. `recipient_quest` is the slug of the quest of the other player, which `quests.matches()` gives for each partner. Both quests must be of the same kind and on the same server. At least one monster is needed, on one side or the other, and 200 at most on each side.
 
 :::note
-Sending is closed by default: Metamob opens it account by account, on request, and the API answers `FORBIDDEN` without it. [`features`](/resources/account/#what-the-account-can-do) says whether it is. The rules are the ones of the site: `FORBIDDEN` when one of the two players blocked the other, `RATE_LIMITED` past the anti-spam limits.
+As with messages, a proposal only goes to a player you already have a conversation with: the first contact is made on the site, and the API answers `FORBIDDEN` otherwise. The rules are the ones of the site: `FORBIDDEN` when one of the two players blocked the other, `RATE_LIMITED` past the anti-spam limits.
 :::
 
 A proposal is never retried, whatever the failure: sent twice, it would exist twice. After a timeout or a network failure, look at `list({ direction: "sent" })` before sending it again.

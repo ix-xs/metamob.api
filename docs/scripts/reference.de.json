@@ -1,5 +1,5 @@
 {
-  "The account an API key belongs to: username, bio, avatar, last activity, and what sending is opened to it.": "Das Konto, zu dem ein API-Schlüssel gehört: Benutzername, Bio, Avatar, letzte Aktivität und welche Sendefunktionen für es freigeschaltet sind.",
+  "The account an API key belongs to: username, bio, avatar and last activity.": "Das Konto, zu dem ein API-Schlüssel gehört: Benutzername, Bio, Avatar und letzte Aktivität.",
   "How many messages wait unread on the account, trade proposals included, and whether one of them is flagged as important.": "Wie viele ungelesene Nachrichten auf dem Konto warten, Tauschvorschläge eingeschlossen, und ob eine davon als wichtig markiert ist.",
   "The versions of the game: Dofus (Unity), Dofus Retro and Dofus Touch.": "Die Spielversionen: Dofus (Unity), Dofus Retro und Dofus Touch.",
   "One version of the game, from its id or its name.": "Eine Spielversion, anhand ihrer ID oder ihres Namens.",
@@ -29,8 +29,8 @@
   "One trade proposal, with your side of it: your role, whether you applied it, and what leaves and enters your quest.": "Ein Tauschvorschlag, mit Ihrem Teil davon: Ihre Rolle, ob Sie ihn angewendet haben, und was Ihre Quest verlässt und in sie kommt.",
   "Applies your side of a trade proposal to your quest, as the sender or the recipient.": "Wendet Ihren Teil eines Tauschvorschlags auf Ihre Quest an, als Absender oder als Empfänger.",
   "Cancels a trade proposal you sent, or declines one you received, as long as you have not applied it.": "Bricht einen Tauschvorschlag ab, den Sie gesendet haben, oder lehnt einen ab, den Sie erhalten haben, solange Sie ihn nicht angewendet haben.",
-  "Sends a private message to a user. Sending is opened account by account by Metamob.": "Sendet einem Benutzer eine private Nachricht. Das Senden wird von Metamob Konto für Konto freigeschaltet.",
-  "Proposes a trade to a user from one of your quests. Sending is opened account by account by Metamob.": "Schlägt einem Benutzer einen Tausch aus einer Ihrer Quests vor. Das Senden wird von Metamob Konto für Konto freigeschaltet.",
+  "Sends a private message to a user you already have a conversation with.": "Sendet eine private Nachricht an einen Benutzer, mit dem Sie bereits eine Unterhaltung haben.",
+  "Proposes a trade, from one of your quests, to a user you already have a conversation with.": "Schlägt einen Tausch aus einer Ihrer Quests an einen Benutzer vor, mit dem Sie bereits eine Unterhaltung haben.",
   "The conversations of the account, one per correspondent, most recent first.": "Die Unterhaltungen des Kontos, eine pro Gesprächspartner, die neueste zuerst.",
   "The messages and trade proposals exchanged with a user, most recent first.": "Die mit einem Benutzer ausgetauschten Nachrichten und Tauschvorschläge, die neuesten zuerst.",
   "Every quest of the account, hidden ones included. This is where slugs come from.": "Alle Quests des Kontos, versteckte eingeschlossen. Hier kommen die Slugs her.",

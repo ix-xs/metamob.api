@@ -7,7 +7,7 @@ sidebar:
 
 ## O que é retornado
 
-`metamob.me()` retorna o nome de usuário, a bio, o avatar e a última atividade da conta da chave, e o que o Metamob liberou para ela. Nada privado: é o que o perfil público mostra, sem as missões.
+`metamob.me()` retorna o nome de usuário, a bio, o avatar e a última atividade da conta da chave, e o que está liberado para ela. Nada privado: é o que o perfil público mostra, sem as missões.
 
 ```ts
 const me = await metamob.me();
@@ -23,22 +23,20 @@ if (me.avatar) {
 
 ## O que a conta pode fazer
 
-O envio de mensagens e de propostas de troca é liberado pelo Metamob conta por conta, a pedido. `features` diz o que está liberado, para mostrar ou esconder o envio no seu aplicativo sem tentar a chamada:
+O envio de mensagens e de propostas de troca está liberado para todas as contas, mas só para um jogador com quem você já tem uma conversa (uma mensagem ou uma proposta, enviada ou recebida): o primeiro contato se faz no site. `features` continua lá para os aplicativos que o leem, e seus dois campos agora valem sempre `true`:
 
 ```ts
 const { features } = await metamob.me();
 
-if (features.trade_proposals_create) {
-  // mostrar o botão que envia uma proposta
-}
+console.log(features.messages_send, features.trade_proposals_create); // true true
 ```
 
-| Campo | `true` quando esta chamada está liberada |
+| Campo | Chamada |
 | --- | --- |
 | `messages_send` | `conversations.send()` |
 | `trade_proposals_create` | `tradeProposals.create()` |
 
-Em uma conta onde ele é `false`, a chamada responde `FORBIDDEN`. Outros campos podem surgir: ignore os que você não conhece.
+Outros campos podem surgir: ignore os que você não conhece.
 
 ## As mensagens não lidas
 
@@ -92,7 +90,7 @@ Cada export tem sua página na [referência](/reference/):
 | Export | Para que serve |
 | --- | --- |
 | [`Account`](/reference/account/) | A conta à qual uma chave de API pertence. |
-| [`AccountFeatures`](/reference/account-features/) | O que o Metamob liberou para uma conta mediante pedido: `true` quando o endpoint responde, `false` quando responderia `FORBIDDEN`. |
+| [`AccountFeatures`](/reference/account-features/) | O que o envio tem liberado na conta. |
 | [`Avatar`](/reference/avatar/) | O monstro que um usuário escolheu como avatar. |
 | [`UnreadCount`](/reference/unread-count/) | Quantas mensagens esperam não lidas na conta. |
 | [`UserSummary`](/reference/user-summary/) | Um usuário como uma busca ou uma correspondência de troca o retorna. |

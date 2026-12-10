@@ -17,7 +17,7 @@ Voir [Compte](/resources/account/).
 
 | Méthode | Ce qu'elle fait |
 | --- | --- |
-| `metamob.me()`<br />`me.get` | Le compte auquel appartient une clé API : pseudo, bio, avatar, dernière activité, et l'envoi qui lui est ouvert.<br />`GET /me` |
+| `metamob.me()`<br />`me.get` | Le compte auquel appartient une clé API : pseudo, bio, avatar et dernière activité.<br />`GET /me` |
 | `metamob.unread()`<br />`me.unread` | Combien de messages attendent, non lus, sur le compte, propositions d'échange comprises, et si l'un d'eux est signalé comme important.<br />`GET /me/unread` |
 
 ## Vos quêtes
@@ -77,7 +77,7 @@ Voir [Conversations](/resources/conversations/).
 | `metamob.conversations.list({ status })`<br />`conversations.list` | Les conversations du compte, une par correspondant, la plus récente en premier.<br />`GET /conversations`, *liste*, 50 par page |
 | `metamob.conversations.messages(username)`<br />`conversations.messages` | Les messages et propositions d'échange échangés avec un utilisateur, les plus récents en premier.<br />`GET /conversations/{username}`, *liste*, 50 par page, par curseur |
 | `metamob.conversations.markAsRead(username)`<br />`conversations.markAsRead` | Marque comme lus tous les messages reçus d'un joueur, et dit combien il y en avait.<br />`POST /conversations/{username}/read` |
-| `metamob.conversations.send(username, content)`<br />`conversations.send` | Envoie un message privé à un joueur. L'envoi est ouvert compte par compte par Metamob.<br />`POST /conversations/{username}/messages` |
+| `metamob.conversations.send(username, content)`<br />`conversations.send` | Envoie un message privé à un joueur avec qui vous avez déjà une conversation.<br />`POST /conversations/{username}/messages` |
 
 ## Propositions d'échange
 
@@ -87,7 +87,7 @@ Voir [Propositions d'échange](/resources/trade-proposals/).
 | --- | --- |
 | `metamob.tradeProposals.list({ direction, status, quest, since, updatedSince })`<br />`tradeProposals.list` | Les propositions d'échange que le compte a envoyées et reçues, de la plus récente à la plus ancienne, filtrées par sens, état, quête, date de création ou dernier changement.<br />`GET /trade-proposals`, *liste*, 50 par page, par curseur |
 | `metamob.tradeProposals.get(id)`<br />`tradeProposals.get` | Une proposition d'échange, avec votre côté : votre rôle, si vous l'avez appliquée, et ce qui sort de votre quête et y entre.<br />`GET /trade-proposals/{id}` |
-| `metamob.tradeProposals.create({ recipient, sender_quest, recipient_quest, monsters_given, monsters_received })`<br />`tradeProposals.create` | Propose un échange à un joueur depuis l'une de vos quêtes. L'envoi est ouvert compte par compte par Metamob.<br />`POST /trade-proposals` |
+| `metamob.tradeProposals.create({ recipient, sender_quest, recipient_quest, monsters_given, monsters_received })`<br />`tradeProposals.create` | Propose un échange, depuis l'une de vos quêtes, à un joueur avec qui vous avez déjà une conversation.<br />`POST /trade-proposals` |
 | `metamob.tradeProposals.apply(id, { allowPartial })`<br />`tradeProposals.apply` | Applique votre côté d'une proposition d'échange à votre quête, que vous en soyez l'expéditeur ou le destinataire.<br />`POST /trade-proposals/{id}/apply` |
 | `metamob.tradeProposals.cancel(id)`<br />`tradeProposals.cancel` | Annule une proposition d'échange que vous avez envoyée, ou refuse une proposition reçue, tant que vous ne l'avez pas appliquée.<br />`POST /trade-proposals/{id}/cancel` |
 | `metamob.tradeProposals.unapply(id)`<br />`tradeProposals.unapply` | Défait votre côté d'une proposition d'échange dans les 2 heures qui suivent son application : votre quête retrouve ce qu'elle avait avant.<br />`POST /trade-proposals/{id}/unapply` |

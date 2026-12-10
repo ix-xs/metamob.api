@@ -17,7 +17,7 @@ From the API, as a `MetamobApiError`:
 | --- | --- | --- | --- |
 | `BAD_REQUEST` | 400, 422 | A parameter the API refuses | No |
 | `UNAUTHORIZED` | 401 | The key is missing, invalid or was revoked | No |
-| `FORBIDDEN` | 403 | The key may not do this: sending is not opened on the account, or one of the two players blocked the other | No |
+| `FORBIDDEN` | 403 | The key may not do this: no conversation exists yet with that player, or one of the two players blocked the other | No |
 | `NOT_FOUND` | 404 | It does not exist, or it is not yours: a quest of another account, a hidden quest, a deleted player | No |
 | `CONFLICT` | 409 | The state does not allow it: a proposal already cancelled or already applied by you, or one you lack copies for | No |
 | `RATE_LIMITED` | 429 | More than 60 requests in a minute with this key, or the anti-spam limits of the site on a message or a proposal | Yes, except a message or a proposal |

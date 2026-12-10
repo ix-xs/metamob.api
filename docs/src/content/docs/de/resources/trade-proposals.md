@@ -5,7 +5,7 @@ sidebar:
   order: 8
 ---
 
-Ein Tauschvorschlag geht von einer Ihrer Quests an einen anderen Spieler. Mit der API können Sie sie lesen, Ihre Seite anwenden, sie rückgängig machen oder die Vorschläge abbrechen, und sie senden, wenn das Senden für das Konto freigeschaltet ist. Jeder erscheint auch in der [Unterhaltung](/resources/conversations/#trade-proposals) mit diesem Spieler.
+Ein Tauschvorschlag geht von einer Ihrer Quests an einen anderen Spieler. Mit der API können Sie sie lesen, Ihre Seite anwenden, sie rückgängig machen oder die Vorschläge abbrechen, und sie an einen Spieler senden, mit dem Sie bereits eine Unterhaltung haben. Jeder erscheint auch in der [Unterhaltung](/resources/conversations/#trade-proposals) mit diesem Spieler.
 
 ## Vorschläge auflisten
 
@@ -101,7 +101,7 @@ if (match) {
 `recipient`, `sender_quest` und `recipient_quest` sind Pflicht. `recipient_quest` ist der Slug der Quest des anderen Spielers, den `quests.matches()` für jeden Partner liefert. Beide Quests müssen vom selben Typ und auf demselben Server sein. Mindestens ein Monster ist nötig, auf der einen oder der anderen Seite, und höchstens 200 auf jeder Seite.
 
 :::note
-Das Senden ist standardmäßig gesperrt: Metamob schaltet es Konto für Konto frei, auf Anfrage, und ohne Freischaltung antwortet die API `FORBIDDEN`. [`features`](/resources/account/#what-the-account-can-do) sagt, ob es freigeschaltet ist. Die Regeln sind die der Website: `FORBIDDEN`, wenn einer der beiden Spieler den anderen blockiert hat, `RATE_LIMITED` jenseits der Anti-Spam-Limits.
+Wie bei Nachrichten geht ein Vorschlag nur an einen Spieler, mit dem Sie bereits eine Unterhaltung haben: Der erste Kontakt erfolgt auf der Website, sonst antwortet die API `FORBIDDEN`. Die Regeln sind die der Website: `FORBIDDEN`, wenn einer der beiden Spieler den anderen blockiert hat, `RATE_LIMITED` jenseits der Anti-Spam-Limits.
 :::
 
 Ein Vorschlag wird nie wiederholt, egal welcher Fehler: Zweimal gesendet, gäbe es ihn zweimal. Sehen Sie nach einer Zeitüberschreitung oder einem Netzwerkfehler in `list({ direction: "sent" })` nach, bevor Sie ihn erneut senden.

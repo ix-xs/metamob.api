@@ -5,7 +5,7 @@ sidebar:
   order: 8
 ---
 
-Une proposition d'échange part d'une de vos quêtes, vers un autre joueur. L'API permet de les lire, d'appliquer votre côté, de le défaire ou de les annuler, et d'en envoyer quand l'envoi est ouvert sur le compte. Chacune apparaît aussi dans la [conversation](/resources/conversations/#trade-proposals) avec ce joueur.
+Une proposition d'échange part d'une de vos quêtes, vers un autre joueur. L'API permet de les lire, d'appliquer votre côté, de le défaire ou de les annuler, et d'en envoyer à un joueur avec qui vous avez déjà une conversation. Chacune apparaît aussi dans la [conversation](/resources/conversations/#trade-proposals) avec ce joueur.
 
 ## Lister les propositions
 
@@ -101,7 +101,7 @@ if (match) {
 `recipient`, `sender_quest` et `recipient_quest` sont obligatoires. `recipient_quest` est le slug de la quête de l'autre joueur, que `quests.matches()` donne pour chaque partenaire. Les deux quêtes doivent être du même type et sur le même serveur. Il faut au moins un monstre, d'un côté ou de l'autre, et 200 au plus de chaque côté.
 
 :::note
-L'envoi est fermé par défaut : Metamob l'ouvre compte par compte, sur demande, et l'API répond `FORBIDDEN` sans cela. [`features`](/resources/account/#what-the-account-can-do) dit s'il l'est. Les règles sont celles du site : `FORBIDDEN` quand l'un des deux joueurs a bloqué l'autre, `RATE_LIMITED` au-delà des limites anti-spam.
+Comme pour les messages, une proposition ne part que vers un joueur avec qui vous avez déjà une conversation : le premier contact se fait sur le site, sinon l'API répond `FORBIDDEN`. Les règles sont celles du site : `FORBIDDEN` quand l'un des deux joueurs a bloqué l'autre, `RATE_LIMITED` au-delà des limites anti-spam.
 :::
 
 Une proposition n'est jamais retentée, quel que soit l'échec : envoyée deux fois, elle existerait en double. Après un délai dépassé ou une coupure réseau, consultez `list({ direction: "sent" })` avant de la renvoyer.

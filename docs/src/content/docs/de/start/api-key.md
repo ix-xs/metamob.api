@@ -15,7 +15,7 @@ Der Schlüssel gehört zu Ihrem Konto. Jeder Aufruf mit ihm erfolgt in Ihrem Nam
 | --- | --- |
 | Monster, Zonen, Server, Quest-Vorlagen | `metamob.me()` |
 | Öffentliche Profile und Quests jedes Spielers | `metamob.quests`: Einstellungen, Monster, Treffer, Fortschritt und Schreibzugriffe |
-| Krakamor-Events | `metamob.conversations` und `metamob.tradeProposals`. Das Senden von Nachrichten und Vorschlägen schaltet Metamob Konto für Konto frei |
+| Krakamor-Events | `metamob.conversations` und `metamob.tradeProposals`. Nachrichten und Vorschläge gehen nur an einen Spieler, mit dem Sie bereits eine Unterhaltung haben |
 
 Die API verlangt bei jedem Aufruf einen Schlüssel, auch für öffentliche Daten.
 

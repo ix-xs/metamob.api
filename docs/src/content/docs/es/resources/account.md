@@ -7,7 +7,7 @@ sidebar:
 
 ## Lo que recibes
 
-`metamob.me()` devuelve el nombre de usuario, la biografía, el avatar y la última actividad de la cuenta de la clave, y lo que Metamob le ha abierto. Nada privado: es lo que muestra el perfil público, sin las misiones.
+`metamob.me()` devuelve el nombre de usuario, la biografía, el avatar y la última actividad de la cuenta de la clave, y lo que tiene abierto. Nada privado: es lo que muestra el perfil público, sin las misiones.
 
 ```ts
 const me = await metamob.me();
@@ -23,22 +23,20 @@ if (me.avatar) {
 
 ## Lo que tiene abierto la cuenta
 
-Enviar mensajes y propuestas de intercambio lo abre Metamob cuenta por cuenta, a petición. `features` dice qué está abierto, para mostrar u ocultar el envío en tu aplicación sin probar la llamada:
+Enviar mensajes y propuestas de intercambio está abierto a todas las cuentas, pero solo hacia un jugador con el que ya tienes una conversación (un mensaje o una propuesta, enviado o recibido): el primer contacto se hace en el sitio. `features` se mantiene para las aplicaciones que lo leen, y sus dos campos valen ahora siempre `true`:
 
 ```ts
 const { features } = await metamob.me();
 
-if (features.trade_proposals_create) {
-  // muestra el botón que envía una propuesta
-}
+console.log(features.messages_send, features.trade_proposals_create); // true true
 ```
 
-| Campo | Vale `true` cuando esta llamada está abierta |
+| Campo | Llamada |
 | --- | --- |
 | `messages_send` | `conversations.send()` |
 | `trade_proposals_create` | `tradeProposals.create()` |
 
-En una cuenta donde vale `false`, la llamada responde `FORBIDDEN`. Pueden añadirse otros campos: ignora los que no conozcas.
+Pueden añadirse otros campos: ignora los que no conozcas.
 
 ## Los mensajes sin leer
 
@@ -92,7 +90,7 @@ Cada export tiene su página en la [referencia](/reference/):
 | Export | Para qué sirve |
 | --- | --- |
 | [`Account`](/reference/account/) | La cuenta a la que pertenece una clave API. |
-| [`AccountFeatures`](/reference/account-features/) | Lo que Metamob ha abierto a la cuenta a petición: `true` cuando el punto de acceso responde, `false` cuando respondería `FORBIDDEN`. |
+| [`AccountFeatures`](/reference/account-features/) | Lo que el envío tiene abierto en la cuenta. |
 | [`Avatar`](/reference/avatar/) | El monstruo que un usuario eligió como avatar. |
 | [`UnreadCount`](/reference/unread-count/) | Cuántos mensajes esperan sin leer en la cuenta. |
 | [`UserSummary`](/reference/user-summary/) | Un usuario tal como lo devuelve una búsqueda o una coincidencia de intercambio. |

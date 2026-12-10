@@ -17,7 +17,7 @@ Venant de l'API, sous forme de `MetamobApiError` :
 | --- | --- | --- | --- |
 | `BAD_REQUEST` | 400, 422 | Un paramètre que l'API refuse | Non |
 | `UNAUTHORIZED` | 401 | La clé est absente, invalide ou a été révoquée | Non |
-| `FORBIDDEN` | 403 | La clé n'a pas le droit de faire cela : l'envoi n'est pas ouvert sur le compte, ou l'un des deux joueurs a bloqué l'autre | Non |
+| `FORBIDDEN` | 403 | La clé n'a pas le droit de faire cela : aucune conversation n'existe encore avec ce joueur, ou l'un des deux joueurs a bloqué l'autre | Non |
 | `NOT_FOUND` | 404 | Cela n'existe pas, ou ce n'est pas à vous : une quête d'un autre compte, une quête masquée, un joueur supprimé | Non |
 | `CONFLICT` | 409 | L'état ne le permet pas : une proposition déjà annulée ou déjà appliquée par vous, ou à laquelle il manque des exemplaires | Non |
 | `RATE_LIMITED` | 429 | Plus de 60 requêtes en une minute avec cette clé, ou les limites anti-spam du site sur un message ou une proposition | Oui, sauf un message ou une proposition |

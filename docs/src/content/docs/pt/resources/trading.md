@@ -117,7 +117,7 @@ for await (const monster of metamob.quests.monsters(slug, { trade: "manual" })) 
 
 ## Propostas
 
-As propostas enviadas e recebidas são lidas com [`tradeProposals.list()`](/resources/trade-proposals/), e também aparecem nas suas [conversas](/resources/conversations/#trade-proposals). [`tradeProposals.create()`](/resources/trade-proposals/#making-a-proposal) envia uma, quando o envio está liberado na conta. `apply()` aplica o seu lado, `unapply()` o desfaz em até 2 horas, e `cancel()` cancela ou recusa a proposta.
+As propostas enviadas e recebidas são lidas com [`tradeProposals.list()`](/resources/trade-proposals/), e também aparecem nas suas [conversas](/resources/conversations/#trade-proposals). [`tradeProposals.create()`](/resources/trade-proposals/#making-a-proposal) envia uma, para um jogador com quem você já tem uma conversa. `apply()` aplica o seu lado, `unapply()` o desfaz em até 2 horas, e `cancel()` cancela ou recusa a proposta.
 
 ## Limites e erros
 

@@ -110,7 +110,7 @@ console.log(message.id, message.created_at);
 ```
 
 :::note
-O envio fica fechado por padrão: o Metamob o libera conta por conta, a pedido, e sem isso a API responde `FORBIDDEN`. [`features`](/resources/account/#what-the-account-can-do) diz se está liberado. As regras são as do site: também `FORBIDDEN` quando um dos dois jogadores bloqueou o outro, `RATE_LIMITED` além dos limites antispam.
+Você só pode escrever para um jogador com quem já tem uma conversa (uma mensagem ou uma proposta, enviada ou recebida): o primeiro contato se faz no site, senão a API responde `FORBIDDEN`. As regras são as do site: também `FORBIDDEN` quando um dos dois jogadores bloqueou o outro, `RATE_LIMITED` além dos limites antispam.
 :::
 
 Uma mensagem nunca é tentada de novo, seja qual for a falha: enviada duas vezes, ela chegaria duas vezes. Depois de um tempo esgotado ou de uma falha de rede, leia a conversa antes de enviá-la de novo.

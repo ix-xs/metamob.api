@@ -15,7 +15,7 @@ The key belongs to your account. Every call made with it is made on your behalf,
 | --- | --- |
 | Monsters, zones, servers, quest templates | `metamob.me()` |
 | Public profiles and quests of any player | `metamob.quests`: settings, monsters, matches, progress and writes |
-| Kralamoure events | `metamob.conversations` and `metamob.tradeProposals`. Sending messages and proposals is opened account by account by Metamob |
+| Kralamoure events | `metamob.conversations` and `metamob.tradeProposals`. Messages and proposals only go to a player you already have a conversation with |
 
 The API asks for a key on every call, even for public data.
 

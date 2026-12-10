@@ -1,5 +1,5 @@
 {
-  "The account an API key belongs to: username, bio, avatar, last activity, and what sending is opened to it.": "La cuenta a la que pertenece una clave API: nombre de usuario, biografía, avatar, última actividad y el envío que tiene abierto.",
+  "The account an API key belongs to: username, bio, avatar and last activity.": "La cuenta a la que pertenece una clave API: nombre de usuario, biografía, avatar y última actividad.",
   "How many messages wait unread on the account, trade proposals included, and whether one of them is flagged as important.": "Cuántos mensajes esperan sin leer en la cuenta, propuestas de intercambio incluidas, y si uno de ellos está marcado como importante.",
   "The versions of the game: Dofus (Unity), Dofus Retro and Dofus Touch.": "Las versiones del juego: Dofus (Unity), Dofus Retro y Dofus Touch.",
   "One version of the game, from its id or its name.": "Una versión del juego, por su identificador o su nombre.",
@@ -29,8 +29,8 @@
   "One trade proposal, with your side of it: your role, whether you applied it, and what leaves and enters your quest.": "Una propuesta de intercambio, con tu lado: tu papel, si la aplicaste, y lo que sale de tu misión y lo que entra.",
   "Applies your side of a trade proposal to your quest, as the sender or the recipient.": "Aplica tu lado de una propuesta de intercambio a tu misión, seas el remitente o el destinatario.",
   "Cancels a trade proposal you sent, or declines one you received, as long as you have not applied it.": "Cancela una propuesta de intercambio que enviaste, o rechaza una que recibiste, mientras no la hayas aplicado.",
-  "Sends a private message to a user. Sending is opened account by account by Metamob.": "Envía un mensaje privado a un jugador. Metamob abre el envío cuenta por cuenta.",
-  "Proposes a trade to a user from one of your quests. Sending is opened account by account by Metamob.": "Propone un intercambio a un jugador desde una de tus misiones. Metamob abre el envío cuenta por cuenta.",
+  "Sends a private message to a user you already have a conversation with.": "Envía un mensaje privado a un jugador con el que ya tienes una conversación.",
+  "Proposes a trade, from one of your quests, to a user you already have a conversation with.": "Propone un intercambio, desde una de tus misiones, a un jugador con el que ya tienes una conversación.",
   "The conversations of the account, one per correspondent, most recent first.": "Las conversaciones de la cuenta, una por interlocutor, la más reciente primero.",
   "The messages and trade proposals exchanged with a user, most recent first.": "Los mensajes y las propuestas de intercambio cruzados con un usuario, los más recientes primero.",
   "Every quest of the account, hidden ones included. This is where slugs come from.": "Todas las misiones de la cuenta, incluidas las ocultas. De aquí salen los slugs.",

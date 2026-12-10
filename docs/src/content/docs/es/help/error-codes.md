@@ -17,7 +17,7 @@ Desde la API, como `MetamobApiError`:
 | --- | --- | --- | --- |
 | `BAD_REQUEST` | 400, 422 | Un parámetro que la API rechaza | No |
 | `UNAUTHORIZED` | 401 | La clave falta, no es válida o se ha revocado | No |
-| `FORBIDDEN` | 403 | La clave no tiene derecho a hacer eso: el envío no está abierto en la cuenta, o uno de los dos jugadores ha bloqueado al otro | No |
+| `FORBIDDEN` | 403 | La clave no tiene derecho a hacer eso: todavía no existe ninguna conversación con ese jugador, o uno de los dos jugadores ha bloqueado al otro | No |
 | `NOT_FOUND` | 404 | No existe, o no es tuyo: una misión de otra cuenta, una misión oculta, un jugador borrado | No |
 | `CONFLICT` | 409 | El estado no lo permite: una propuesta ya cancelada o ya aplicada por ti, o para la que te faltan ejemplares | No |
 | `RATE_LIMITED` | 429 | Más de 60 solicitudes en un minuto con esta clave, o los límites antispam del sitio en un mensaje o una propuesta | Sí, salvo un mensaje o una propuesta |

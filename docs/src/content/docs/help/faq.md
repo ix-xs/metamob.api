@@ -49,7 +49,7 @@ En français, anglais, espagnol, portugais et allemand. Chaque monstre, zone et 
 
 ## Peut-il créer une quête, envoyer un message ou proposer un échange ?
 
-Il peut envoyer un message et proposer un échange, une fois que Metamob a ouvert l'envoi sur votre compte : voir [Conversations](/resources/conversations/#sending-a-message) et [Propositions d'échange](/resources/trade-proposals/#making-a-proposal). Il écrit aussi dans vos quêtes : réglages, quantités et réglages manuels d'échange. Il peut aussi appliquer une proposition, défaire votre côté dans les 2 heures, ou l'annuler. Créer une quête se fait sur le site.
+Il peut envoyer un message et proposer un échange, à un joueur avec qui vous avez déjà une conversation : voir [Conversations](/resources/conversations/#sending-a-message) et [Propositions d'échange](/resources/trade-proposals/#making-a-proposal). Il écrit aussi dans vos quêtes : réglages, quantités et réglages manuels d'échange. Il peut aussi appliquer une proposition, défaire votre côté dans les 2 heures, ou l'annuler. Créer une quête se fait sur le site.
 
 ## Puis-je gérer les quêtes d'autres joueurs ?
 

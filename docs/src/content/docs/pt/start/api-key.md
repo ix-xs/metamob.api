@@ -15,7 +15,7 @@ A chave pertence à sua conta. Cada chamada feita com ela é feita em seu nome, 
 | --- | --- |
 | Monstros, zonas, servidores, modelos de missão | `metamob.me()` |
 | Perfis e missões públicos de qualquer jogador | `metamob.quests`: configurações, monstros, correspondências, progresso e escritas |
-| Eventos do Kralamor | `metamob.conversations` e `metamob.tradeProposals`. O envio de mensagens e de propostas é liberado pelo Metamob conta por conta |
+| Eventos do Kralamor | `metamob.conversations` e `metamob.tradeProposals`. Mensagens e propostas só vão para um jogador com quem você já tem uma conversa |
 
 A API pede uma chave em toda chamada, mesmo para os dados públicos.
 
